@@ -68,6 +68,10 @@ echo(  %ESC%[93mFound Unreal Tournament here:%ESC%[0m
 echo.
 echo     %UT%
 echo.
+echo(  After you press Y, UT Millenium automatically downloads and installs the
+echo(  free %ESC%[93mOldUnreal 469e community patch%ESC%[0m (101 MB, skipped if you already
+echo(  have it) into its own folder. Your Unreal Tournament files stay untouched.
+echo.
 <nul set /p "=%ESC%[93m  Is this right? Press Y for yes or N to pick another folder: %ESC%[0m"
 choice /c YN /n
 if errorlevel 2 set "UT="
