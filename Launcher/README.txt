@@ -62,7 +62,8 @@ IN THE MENU
 - MUTATORS (Settings > Choose Mutators), besides the original UT ones:
   Chainsaw Zombies / Impact Hammer Zombies (enemy bots only carry that
   weapon and hunt you down), One Man Army (team games: everyone against
-  you), Bullet Time (every kill slows time down for 2.5 seconds).
+  you), Bullet Time (every kill slows time down for 2.5 seconds), Akimbo
+  (everyone starts with dual Enforcers and full ammo).
   Only one zombie mutator and only one weapon arena (InstaGib or an
   "... Arena", as in the original UT) can be on at a time: ticking a second
   one switches the first one off.

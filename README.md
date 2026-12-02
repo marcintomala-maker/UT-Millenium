@@ -20,7 +20,8 @@ Games files and never changes your Steam install.
   game modes, per-mode map lists, mutators (with mouse-over descriptions), auto taunt.
 - Modern default keys (WASD, C to crouch, 1-0 for weapons), no joystick options.
 - Mutators: **Chainsaw Zombies**, **Impact Hammer Zombies**, **One Man Army**,
-  **Bullet Time** (each kill slows time to 30% for 2.5 real seconds).
+  **Bullet Time** (each kill slows time to 30% for 2.5 real seconds), **Akimbo**
+  (everyone starts with dual Enforcers and full ammo).
 - Team games: you play on the team picked in the Character screen, with teammates
   from your character's faction; characters without a faction get a random team.
 - **ADD MAPS**: pick a folder of downloaded maps (zips too) and they join the pool.
