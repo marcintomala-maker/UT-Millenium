@@ -23,6 +23,8 @@ var int  TeamFaction[4];               // index into Factions for red / blue / g
 var int  NextMember[4];
 var int  HumanFaction;                 // the player's own faction (from the skin), -1 = none
 var int  HumanTeamWanted;              // the team the player plays on in team games
+var bool bHumanSpectates;              // player only watches (doesn't count as a player)
+var float NextBalanceCheck;
 var string UsedNames;
 
 var PlayerPawn Human;
@@ -41,8 +43,27 @@ static function UTMCore Install(DeathMatchPlus Game, string Options)
 	C.bSlow = !class'UTMSettings'.default.bOrigSpeed;
 	Game.BaseMutator.AddMutator(C);
 	C.PickFactions();
+	C.bHumanSpectates = IsSpectatorURL(Game, Options);
 	C.PlaceHuman(Options);
 	return C;
+}
+
+// "Play as spectator" in the Character screen puts OverrideClass=Botpack.CHSpectator
+// into the URL (that's how the original UT does it).
+static function bool IsSpectatorURL(GameInfo Game, string Options)
+{
+	local string S;
+	local class<PlayerPawn> PC;
+
+	if ( Game.ParseOption(Options, "SpectatorOnly") ~= "1" )
+		return true;
+	S = Game.ParseOption(Options, "OverrideClass");
+	if ( S == "" )
+		S = Game.ParseOption(Options, "Class");
+	if ( S == "" )
+		return false;
+	PC = class<PlayerPawn>(DynamicLoadObject(S, class'Class', true));
+	return PC != None && ClassIsChildOf(PC, class'Spectator');
 }
 
 // "SoldierSkins.blkt" -> "blkt"
@@ -209,15 +230,18 @@ function int ComputeBots()
 		Total = (Lo + Hi + 1) / 2;
 
 	Total = Clamp(Total, 2, 16);
-	// even teams look fair: player + bots split evenly, at least 2 per team
+	// teams are always equal: player (unless only watching) + bots split
+	// evenly, at least 2 per team
 	if ( G.bTeamGame && !bOneManArmy )
 	{
 		Total = Max(Total, 2 * NumTeams());
-		if ( Total % NumTeams() != 0 )
-			Total += NumTeams() - (Total % NumTeams());
+		while ( Total - (Total / NumTeams()) * NumTeams() != 0 )
+			Total++;
 		while ( Total > 16 )
 			Total -= NumTeams();
 	}
+	if ( bHumanSpectates )
+		return Total;
 	return Total - 1;
 }
 
@@ -455,6 +479,12 @@ event Tick(float DeltaTime)
 {
 	local PlayerPawn H;
 
+	if ( Level.TimeSeconds >= NextBalanceCheck )
+	{
+		NextBalanceCheck = Level.TimeSeconds + 1.0;
+		BalanceTeams();
+	}
+
 	H = FindHuman();
 	if ( H == None )
 		return;
@@ -472,6 +502,48 @@ event Tick(float DeltaTime)
 	// Instant game: no "press fire to start"
 	if ( G != None && G.bRequireReady && G.CountDown > 0 && !H.bReadyToPlay )
 		H.bReadyToPlay = true;
+}
+
+//-----------------------------------------------------------------------------
+// Equal teams, always: once all bots are in, a team that is short (a bot
+// that couldn't spawn, someone who left...) gets a new bot; if there's no
+// room for one, the biggest team gives a bot away.
+
+function BalanceTeams()
+{
+	local TeamGamePlus T;
+	local int i, Big, Small;
+	local Pawn P;
+
+	T = TeamGamePlus(G);
+	if ( T == None || bOneManArmy || G.bGameEnded || G.RemainingBots > 0 )
+		return;
+	Big = 0;
+	Small = 0;
+	for ( i = 1; i < NumTeams(); i++ )
+	{
+		if ( T.Teams[i].Size > T.Teams[Big].Size )
+			Big = i;
+		if ( T.Teams[i].Size < T.Teams[Small].Size )
+			Small = i;
+	}
+	if ( T.Teams[Big].Size == T.Teams[Small].Size )
+		return;
+
+	if ( G.NumPlayers + G.NumBots < 16 )
+	{
+		Log("UTM teams uneven, adding a bot");
+		G.RemainingBots++;          // spawned by the game, PickTeam picks the smallest team
+		return;
+	}
+	// full: one bot of the biggest team leaves
+	for ( P = Level.PawnList; P != None; P = P.NextPawn )
+		if ( Bot(P) != None && P.PlayerReplicationInfo != None && P.PlayerReplicationInfo.Team == Big )
+		{
+			Log("UTM teams uneven, removing a bot");
+			P.Destroy();
+			return;
+		}
 }
 
 //-----------------------------------------------------------------------------

@@ -44,6 +44,9 @@ IN THE MENU
   Green and Gold only exist in Team Deathmatch and Domination with Just Two
   Teams off: there you always get them; otherwise Green and Gold play on Red.
   Characters without a faction (Xan, for example) get a random team.
+- Teams are always equal (One Man Army aside). If you tick "Play as
+  Spectator" in Settings > Character you only watch: you don't take a
+  bot's place, and the teams are still equal.
 - Before each match a briefing board shows the game mode, your team,
   the enemies, the objectives and the map. Click or press a key to start.
 - ESC during a match: menu (game paused). ESC again: back to the game.
