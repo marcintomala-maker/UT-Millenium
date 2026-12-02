@@ -63,6 +63,9 @@ IN THE MENU
   Chainsaw Zombies / Impact Hammer Zombies (enemy bots only carry that
   weapon and hunt you down), One Man Army (team games: everyone against
   you), Bullet Time (every kill slows time down for 2.5 seconds).
+  Only one zombie mutator and only one weapon arena (InstaGib or an
+  "... Arena", as in the original UT) can be on at a time: ticking a second
+  one switches the first one off.
 - PLAY INTRO / PLAY OUTRO: the original intro and the champion's ending.
 
 KEYS (change them in Settings > Key Bindings)

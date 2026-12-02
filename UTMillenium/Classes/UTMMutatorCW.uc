@@ -7,6 +7,8 @@ class UTMMutatorCW extends UWindowDialogClientWindow;
 var UWindowCheckbox Checks[64];
 var string Classes[64];
 var string Descs[64];
+var int Group[64];          // 0 = none, 1 = weapon arena, 2 = zombies (one per group)
+var localized string ArenaNote, ZombieNote;
 var int Count;
 var bool bReady;
 var string HoverDesc;
@@ -38,6 +40,11 @@ function Created()
 		if ( Name == "" )
 			Name = Entry;
 		Classes[Count] = Entry;
+		Group[Count] = GroupOf(Entry);
+		if ( Group[Count] == 1 )
+			Descs[Count] = Descs[Count] $ "|" $ ArenaNote;
+		else if ( Group[Count] == 2 )
+			Descs[Count] = Descs[Count] $ "|" $ ZombieNote;
 		Checks[Count] = UWindowCheckbox(CreateControl(class'UWindowCheckbox', 10, Y, 260, 16));
 		Checks[Count].SetText(Name);
 		Checks[Count].SetFont(F_Normal);
@@ -45,6 +52,8 @@ function Created()
 		Checks[Count].DownSound = Sound'UMenu.LittleSelect';
 		Checks[Count].bChecked = class'UTMSettings'.static.IsMutatorOn(Entry);
 		Count++;
+		if ( Checks[Count - 1].bChecked )
+			OthersOff(Count - 1);   // an older settings file could have two of a kind
 		Y += 20;
 		i++;
 		GetPlayerOwner().GetNextIntDesc("Engine.Mutator", i, Entry, Desc);
@@ -52,6 +61,37 @@ function Created()
 	DesiredWidth = 280;
 	DesiredHeight = Y + 8;
 	bReady = true;
+}
+
+// Original UT allows only one weapon arena (InstaGib, Rocket Arena...) at a
+// time; UT Millenium does the same for its zombie mutators.
+function int GroupOf(string ClassName)
+{
+	local class<Mutator> M;
+
+	M = class<Mutator>(DynamicLoadObject(ClassName, class'Class', true));
+	if ( M == None )
+		return 0;
+	if ( ClassIsChildOf(M, class'Arena') )
+		return 1;
+	if ( ClassIsChildOf(M, class'UTMZombieMutator') )
+		return 2;
+	return 0;
+}
+
+// i was just switched on: switch off the others of its group
+function OthersOff(int i)
+{
+	local int j;
+
+	if ( Group[i] == 0 )
+		return;
+	for ( j = 0; j < Count; j++ )
+		if ( j != i && Group[j] == Group[i] && Checks[j].bChecked )
+		{
+			Checks[j].bChecked = false;
+			class'UTMSettings'.static.SetMutatorOn(Classes[j], false);
+		}
 }
 
 function int WrapTip(Canvas C, string Text, float MaxW)
@@ -151,7 +191,11 @@ function Notify(UWindowDialogControl C, byte E)
 		if ( C == Checks[i] )
 		{
 			if ( E == DE_Change )
+			{
 				class'UTMSettings'.static.SetMutatorOn(Classes[i], Checks[i].bChecked);
+				if ( Checks[i].bChecked )
+					OthersOff(i);
+			}
 			else if ( E == DE_MouseEnter )
 			{
 				HoverDesc = Descs[i];
@@ -168,4 +212,6 @@ function Notify(UWindowDialogControl C, byte E)
 defaultproperties
 {
 	HoverIdx=-1
+	ArenaNote="Only one weapon arena (InstaGib or an ...Arena) can be on at a time, as in the original UT."
+	ZombieNote="Only one zombie mutator can be on at a time."
 }

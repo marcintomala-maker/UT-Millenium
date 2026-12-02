@@ -13,6 +13,17 @@ var class<Weapon> ZombieWeapon;
 var PlayerPawn Human;
 var float CheckTimer;
 
+// only one zombie mutator per match (like UT's one weapon arena rule)
+function AddMutator(Mutator M)
+{
+	if ( M.IsA('UTMZombieMutator') )
+	{
+		Log(M$" not allowed (already have a zombie mutator)");
+		return;
+	}
+	Super.AddMutator(M);
+}
+
 function PlayerPawn FindHuman()
 {
 	local Pawn P;
@@ -112,20 +123,31 @@ function Pawn NearestVictim(Bot B)
 {
 	local Pawn P, Best;
 	local float D, BestD;
+	local int Pass;
 
-	for ( P = Level.PawnList; P != None; P = P.NextPawn )
-		if ( P != B && P.bIsPlayer && P.Health > 0 && !P.IsA('Spectator')
-			&& P.PlayerReplicationInfo != None && !IsZombie(P)
-			&& (!Level.Game.bTeamGame || P.PlayerReplicationInfo.Team != B.PlayerReplicationInfo.Team) )
-		{
-			D = VSize(P.Location - B.Location);
-			if ( Best == None || D < BestD )
+	// first the living who aren't zombies; if there are none (the player is
+	// only watching), any enemy will do
+	for ( Pass = 0; Pass < 2 && Best == None; Pass++ )
+		for ( P = Level.PawnList; P != None; P = P.NextPawn )
+			if ( P != B && P.bIsPlayer && P.Health > 0 && !P.IsA('Spectator')
+				&& P.PlayerReplicationInfo != None && (Pass == 1 || !IsZombie(P))
+				&& (!Level.Game.bTeamGame || P.PlayerReplicationInfo.Team != B.PlayerReplicationInfo.Team) )
 			{
-				Best = P;
-				BestD = D;
+				D = VSize(P.Location - B.Location);
+				if ( Best == None || D < BestD )
+				{
+					Best = P;
+					BestD = D;
+				}
 			}
-		}
 	return Best;
+}
+
+// Is the bot on its way to a pickup (weapon, ammo, health...)?
+function bool GoingForItem(Bot B)
+{
+	return Inventory(B.MoveTarget) != None || InventorySpot(B.MoveTarget) != None
+		|| Inventory(B.RoamTarget) != None || InventorySpot(B.RoamTarget) != None;
 }
 
 function ZombieBrain(Bot B)
@@ -134,23 +156,35 @@ function ZombieBrain(Bot B)
 
 	if ( B == None || B.Health <= 0 || B.IsInState('GameEnded') || B.IsInState('Dying') )
 		return;
+	// The bots think the zombie weapon is weak and go shopping for a better
+	// one (in team games the game itself sends them). Tell them it's the
+	// best weapon there is.
+	if ( B.Weapon != None && B.Weapon.Class == ZombieWeapon )
+		B.Weapon.AIRating = 1.0;
 	B.bKamikaze = true;        // never afraid: no retreating to weapon pickups
 	B.bMustHunt = true;        // chase enemies it can't see
-	if ( B.Enemy != None && B.Enemy.Health > 0 && !B.Enemy.bDeleteMe )
+
+	if ( B.Enemy != None && (B.Enemy.Health <= 0 || B.Enemy.bDeleteMe) )
+		B.Enemy = None;
+	if ( B.Enemy != None )
 	{
-		// shambling back to a pickup instead of fighting? back to the hunt
-		if ( B.IsInState('Retreating') )
-			B.GotoState('Attacking');
-		return;
+		// fighting or hunting already: leave it to the bot, unless it's
+		// running away or walking to a pickup
+		if ( !B.IsInState('Retreating')
+			&& !((B.IsInState('Roaming') || B.IsInState('Wandering') || B.IsInState('FallBack')) && GoingForItem(B)) )
+			return;
 	}
-	// no enemy: go after the nearest living non-zombie
-	if ( !(B.IsInState('Roaming') || B.IsInState('Wandering') || B.IsInState('Retreating')
-		|| B.IsInState('StakeOut') || B.IsInState('Waiting')) )
+	else if ( !(B.IsInState('Roaming') || B.IsInState('Wandering') || B.IsInState('Retreating')
+		|| B.IsInState('StakeOut') || B.IsInState('Waiting') || B.IsInState('FallBack')) )
 		return;
-	V = NearestVictim(B);
+	if ( B.Enemy != None )
+		V = B.Enemy;
+	else
+		V = NearestVictim(B);
 	if ( V == None )
 		return;
 	B.Enemy = V;
+	B.RoamTarget = None;
 	B.LastSeenPos = V.Location;
 	B.LastSeenTime = Level.TimeSeconds;
 	B.bMustHunt = true;
