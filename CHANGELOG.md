@@ -3,6 +3,7 @@
 ## 2026-12-04
 - Project setup files: CLAUDE.md, docs/LESSONS.md, docs/DELIVERY.md,
   DECISIONS.md, this changelog.
+- `ut-millenium-v1` merged into `main` (Marcin's go-ahead).
 
 ## 2026-12-02
 - Akimbo mutator (dual Enforcers, full ammo).
