@@ -8,6 +8,8 @@ BEFORE YOU UNZIP
 1. Right-click the downloaded zip file (UT-Millenium...zip).
 2. Click "Properties".
 3. At the bottom, tick the box "Unblock". Click "OK".
+   No "Unblock" box there? Then Windows didn't block the file. Fine:
+   just go on with step 4.
 4. Now unzip it (right-click > "Extract All...").
 5. Double-click "UT Millenium Launcher".
 
