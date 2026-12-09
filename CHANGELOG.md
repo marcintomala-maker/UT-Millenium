@@ -5,7 +5,9 @@
   the teams just swap attack/defense. Before, the second half re-picked the
   player's team (random for faction-less characters), so the player could
   end up attacking twice. Team factions are kept between halves too.
-  (Not yet compiled or tested in game: see the thread.)
+  Tested on Linux (469e, AS-HiSpeed, scripted end of the first half):
+  old code put a faction-less player on the attacking team again in 2 of 4
+  runs; with the fix 8 of 8 runs kept the color and swapped roles.
 
 ## 2026-12-04
 - Project setup files: CLAUDE.md, docs/LESSONS.md, docs/DELIVERY.md,
