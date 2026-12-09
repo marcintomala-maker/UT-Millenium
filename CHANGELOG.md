@@ -11,6 +11,8 @@
 - README (player and repo): what to do when Windows blocks the launcher
   (unzipped without Unblock): one PowerShell line with Unblock-File.
   Lessons and delivery checklist updated.
+- "HOW TO RUN.txt" next to the launcher and at the top of the zip: plain
+  steps to get past Smart App Control (Unblock the zip before unzipping).
 
 ## 2026-12-04
 - Project setup files: CLAUDE.md, docs/LESSONS.md, docs/DELIVERY.md,

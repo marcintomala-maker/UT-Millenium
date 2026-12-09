@@ -2,6 +2,10 @@
 
 Why things are the way they are. Newest first.
 
+- **Launcher stays; "HOW TO RUN.txt" explains Unblock** (2026-12-09, Ania):
+  no script can unblock itself, and signing / Store / data-only routes were
+  not wanted now. The file sits at the top of the zip and next to the
+  launcher, because nobody reads the README.
 - **Assault halves keep the teams** (2026-12-09): like original UT, the player
   keeps their color; attack and defense swap. The player's team and the team
   factions from the first half are saved in UTMGameAS's config and restored

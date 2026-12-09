@@ -1,0 +1,22 @@
+HOW TO RUN UT MILLENIUM
+=======================
+
+Windows blocks programs that come from the internet, so do this once.
+It takes 30 seconds.
+
+BEFORE YOU UNZIP
+1. Right-click the downloaded zip file (UT-Millenium...zip).
+2. Click "Properties".
+3. At the bottom, tick the box "Unblock". Click "OK".
+4. Now unzip it (right-click > "Extract All...").
+5. Double-click "UT Millenium Launcher".
+
+ALREADY UNZIPPED AND IT DOESN'T START?
+1. Delete the unzipped "UT Millenium" folder.
+2. Do steps 1 to 5 above.
+
+A BLUE WINDOW SAYS "WINDOWS PROTECTED YOUR PC"?
+Click "More info", then "Run anyway".
+
+You don't need to switch anything off in Windows.
+You need Unreal Tournament (Steam or GOG) installed on this PC.
