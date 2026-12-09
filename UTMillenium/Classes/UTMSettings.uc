@@ -130,7 +130,7 @@ defaultproperties
 	ModeOn(3)=1
 	ModeOn(4)=0
 	ModeOn(5)=0
-	PortraitX=450
+	PortraitX=440
 	PortraitY=800
 	DesktopX=0
 	DesktopY=0

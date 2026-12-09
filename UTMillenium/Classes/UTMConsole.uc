@@ -224,7 +224,7 @@ function SetPortrait()
 	H = class'UTMSettings'.default.PortraitY;
 	if ( W < 200 || H < 300 )
 	{
-		W = 450;
+		W = 440;
 		H = 800;
 	}
 	Viewport.Actor.ConsoleCommand("SetScreenMode Windowed");

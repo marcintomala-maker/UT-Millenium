@@ -1,6 +1,6 @@
 //=============================================================================
 // UTMMainWindow - the portrait main menu.
-// Layout is designed on a 360 x 640 grid and scaled to the window.
+// Layout is designed on a 360 x 656 grid and scaled to the window.
 //=============================================================================
 class UTMMainWindow extends UWindowDialogClientWindow;
 
@@ -21,6 +21,7 @@ var localized string TierText[3];
 var localized string SpeedText, SpeedTip, MaxBotsText, MaxBotsTip, TwoTeamsText, TwoTeamsTip;
 var localized string SettingsText, CreditsText, IntroText, OutroText;
 var localized string MuteText, UnmuteText, ExitText, ResetText;
+var localized string BylineText;
 var localized string ResetTitle, ResetQuestion, NoMapsTitle, NoMapsText;
 var localized string InProgressText, InProgressHint, QuitMatchText;
 var localized string AddMapsText, AddMapsTitle, AddMapsQuestion;
@@ -114,29 +115,29 @@ function BeforePaint(Canvas C, float X, float Y)
 
 	Super.BeforePaint(C, X, Y);
 
-	S = FMin(WinWidth / 360.0, WinHeight / 640.0);
+	S = FMin(WinWidth / 360.0, WinHeight / 656.0);
 	OX = (WinWidth - 360 * S) / 2;
-	OY = (WinHeight - 640 * S) / 2;
+	OY = (WinHeight - 656 * S) / 2;
 
 	for ( i = 0; i < 3; i++ )
-		Place(BtnTier[i], 70, 318 + i * 46, 220, 42);
+		Place(BtnTier[i], 70, 334 + i * 46, 220, 42);
 
 	// two columns
-	Place(ChkSpeed,     34, 458, 150, 16);
-	Place(ChkMaxBots,   34, 478, 150, 16);
-	Place(ChkTwoTeams, 196, 458, 140, 16);
+	Place(ChkSpeed,     34, 474, 150, 16);
+	Place(ChkMaxBots,   34, 494, 150, 16);
+	Place(ChkTwoTeams, 196, 474, 140, 16);
 
-	Place(BtnSettings, 24, 506, 152, 38);
-	Place(BtnCredits, 184, 506, 152, 38);
-	Place(BtnIntro,    24, 550, 152, 38);
-	Place(BtnOutro,   184, 550, 152, 38);
-	Place(BtnMute,     24, 600, 100, 28);
-	Place(BtnExit,    236, 600, 100, 28);
-	Place(BtnAddMaps, 130, 600, 100, 28);
-	Place(BtnReset,   290, 274, 52, 18);
+	Place(BtnSettings, 24, 522, 152, 38);
+	Place(BtnCredits, 184, 522, 152, 38);
+	Place(BtnIntro,    24, 566, 152, 38);
+	Place(BtnOutro,   184, 566, 152, 38);
+	Place(BtnMute,     24, 616, 100, 28);
+	Place(BtnExit,    236, 616, 100, 28);
+	Place(BtnAddMaps, 130, 616, 100, 28);
+	Place(BtnReset,   290, 290, 52, 18);
 
 	bInMatch = UTMConsole(Root.Console) != None && UTMConsole(Root.Console).bMatchPaused;
-	Place(BtnQuitMatch, 100, 404, 160, 38);
+	Place(BtnQuitMatch, 100, 420, 160, 38);
 	for ( i = 0; i < 3; i++ )
 	{
 		BtnTier[i].bDisabled = bInMatch;
@@ -240,7 +241,7 @@ function Paint(Canvas C, float X, float Y)
 	if ( BackTex != None )
 	{
 		SetColor(C, 90, 90, 90);
-		DrawStretchedTexture(C, OX, OY, 360*S, 640*S, BackTex);
+		DrawStretchedTexture(C, OX, OY, 360*S, 656*S, BackTex);
 	}
 
 	// logo (three 256x256 pieces side by side)
@@ -251,44 +252,46 @@ function Paint(Canvas C, float X, float Y)
 
 	SetColor(C, 255, 190, 0);
 	DrawCentered(C, "MILLENIUM", 180, 97, 24);
+	SetColor(C, 200, 200, 200);
+	DrawCentered(C, BylineText, 180, 124, 9);
 
 	// the big one: winning streak
-	DrawBox(C, 16, 124, 328, 98, 40);
+	DrawBox(C, 16, 140, 328, 98, 40);
 	if ( TrophyTex != None )
 	{
 		SetColor(C, 255, 255, 255);
 		C.Style = 2;
-		DrawStretchedTexture(C, OX + 30*S, OY + 140*S, 56*S, 56*S, TrophyTex);
-		DrawStretchedTexture(C, OX + 274*S, OY + 140*S, 56*S, 56*S, TrophyTex);
+		DrawStretchedTexture(C, OX + 30*S, OY + 156*S, 56*S, 56*S, TrophyTex);
+		DrawStretchedTexture(C, OX + 274*S, OY + 156*S, 56*S, 56*S, TrophyTex);
 		C.Style = 1;
 	}
 	SetColor(C, 255, 255, 255);
-	DrawCentered(C, "WINNING STREAK", 180, 130, 12);
+	DrawCentered(C, "WINNING STREAK", 180, 146, 12);
 	SetColor(C, 255, 200, 0);
-	DrawHuge(C, string(class'UTMSettings'.default.Streak), 180, 146);
+	DrawHuge(C, string(class'UTMSettings'.default.Streak), 180, 162);
 	SetColor(C, 170, 170, 170);
-	DrawCentered(C, "HIGHEST STREAK:  "$class'UTMSettings'.default.BestStreak, 180, 202, 11);
+	DrawCentered(C, "HIGHEST STREAK:  "$class'UTMSettings'.default.BestStreak, 180, 218, 11);
 
 	// the rest of the stats
-	DrawBox(C, 16, 228, 328, 66, 60);
-	DrawStat(C, KDText(), "K / D", 48, 236);
-	DrawStat(C, string(class'UTMSettings'.default.Wins), "WINS", 114, 236);
-	DrawStat(C, string(class'UTMSettings'.default.Losses), "LOSSES", 180, 236);
-	DrawStat(C, string(class'UTMSettings'.default.Kills), "KILLS", 246, 236);
-	DrawStat(C, string(class'UTMSettings'.default.Captures), "CAPTURES", 312, 236);
+	DrawBox(C, 16, 244, 328, 66, 60);
+	DrawStat(C, KDText(), "K / D", 48, 252);
+	DrawStat(C, string(class'UTMSettings'.default.Wins), "WINS", 114, 252);
+	DrawStat(C, string(class'UTMSettings'.default.Losses), "LOSSES", 180, 252);
+	DrawStat(C, string(class'UTMSettings'.default.Kills), "KILLS", 246, 252);
+	DrawStat(C, string(class'UTMSettings'.default.Captures), "CAPTURES", 312, 252);
 
 	// match section
 	SetColor(C, 255, 255, 255);
-	DrawCentered(C, "MATCH", 180, 298, 14);
+	DrawCentered(C, "MATCH", 180, 314, 14);
 
 	// "match in progress" plate instead of the match buttons
 	if ( UTMConsole(Root.Console) != None && UTMConsole(Root.Console).bMatchPaused )
 	{
-		DrawBox(C, 40, 322, 280, 130, 255);
+		DrawBox(C, 40, 338, 280, 130, 255);
 		SetColor(C, 255, 210, 40);
-		DrawCentered(C, InProgressText, 180, 336, 18);
+		DrawCentered(C, InProgressText, 180, 352, 18);
 		SetColor(C, 220, 220, 220);
-		DrawCentered(C, InProgressHint, 180, 370, 11);
+		DrawCentered(C, InProgressHint, 180, 386, 11);
 		SetColor(C, 255, 255, 255);
 	}
 
@@ -503,6 +506,7 @@ defaultproperties
 	UnmuteText="UNMUTE"
 	ExitText="EXIT"
 	ResetText="RESET"
+	BylineText="By Marcin \"Durago\" Tomala"
 	ResetTitle="Reset Stats"
 	ResetQuestion="Erase all your stats (streaks, K/D, wins, losses, kills, captures)? This can't be undone."
 	NoMapsTitle="No Maps"

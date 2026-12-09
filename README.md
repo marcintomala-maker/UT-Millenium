@@ -77,7 +77,7 @@ plus a `UT Millenium Data` folder with `README.txt` and `Mod/` (`UTMillenium.u`,
 
 ## Credits
 
-- Idea and mod design: **Marcin Tomala**
+- Idea and mod design: **Marcin "Durago" Tomala**
 - Mod programming: Claude (Anthropic)
 - Unreal Tournament: Epic Games and Digital Extremes
 - OldUnreal 469 patch: AnthraX, Higor, Buggie, Dots, Smirftsch and contributors

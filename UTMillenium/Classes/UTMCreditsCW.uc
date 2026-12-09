@@ -26,7 +26,7 @@ function Created()
 
 	Add(0, "UT MILLENIUM");
 	Add(1, "Idea and Mod Design");
-	Add(2, "Marcin Tomala");
+	Add(2, "Marcin \"Durago\" Tomala");
 	Add(4, "");
 
 	Add(0, "OLDUNREAL PATCH 469e");

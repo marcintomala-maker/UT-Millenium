@@ -88,7 +88,7 @@ IF SOMETHING GOES WRONG
   and start the launcher again.
 
 CREDITS
-Idea and mod design: Marcin Tomala.
+Idea and mod design: Marcin "Durago" Tomala.
 OldUnreal 469 update: AnthraX, Higor, Buggie, Dots, Smirftsch and contributors.
 Unreal Tournament (c) 1999-2000 Epic Games, Inc. (with Digital Extremes).
 Mod programming: Claude (Anthropic).

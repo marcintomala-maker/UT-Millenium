@@ -8,7 +8,7 @@ try {
     $v = @(Get-CimInstance Win32_VideoController | Where-Object { $_.CurrentVerticalResolution -gt 0 })
     if ($v.Count -gt 0) { $dw = [int]$v[0].CurrentHorizontalResolution; $dh = [int]$v[0].CurrentVerticalResolution }
 } catch { }
-$ph = [int]($dh * 0.82); $ph = $ph - ($ph % 16); $pw = [int]($ph * 9 / 16)
+$ph = [int]($dh * 0.82); $ph = $ph - ($ph % 16); $pw = [int]($ph * 360 / 656)
 
 function Set-IniKeys($lines, [string]$section, $keys) {
     $out = @(); $in = $false; $found = $false; $done = @{}

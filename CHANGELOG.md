@@ -13,6 +13,10 @@
   Lessons and delivery checklist updated.
 - "HOW TO RUN.txt" next to the launcher and at the top of the zip: plain
   steps to get past Smart App Control (Unblock the zip before unzipping).
+- Credits: Marcin "Durago" Tomala. Main menu: "By Marcin "Durago" Tomala"
+  under MILLENIUM; the menu layout grew from 360x640 to 360x656 and the
+  launcher makes the menu window a bit narrower to match (screenshot-checked
+  on Linux at 482x880; Windows window size not tested).
 
 ## 2026-12-04
 - Project setup files: CLAUDE.md, docs/LESSONS.md, docs/DELIVERY.md,
