@@ -2,6 +2,10 @@
 
 Why things are the way they are. Newest first.
 
+- **Assault halves keep the teams** (2026-12-09): like original UT, the player
+  keeps their color; attack and defense swap. The player's team and the team
+  factions from the first half are saved in UTMGameAS's config and restored
+  in the second half.
 - **Equal teams always** (2026-12-02): player counts as one slot unless
   spectating; a balancer fixes uneven teams during the match. Exception: One
   Man Army.

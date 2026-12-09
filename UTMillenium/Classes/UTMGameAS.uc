@@ -5,10 +5,24 @@ class UTMGameAS extends Assault;
 
 var UTMCore Core;
 
+// The second half is a fresh map load, so UTMCore would pick the player's team
+// and the team factions again (a random team for characters without a
+// faction). Remember them from the first half: the player keeps their color
+// and the teams just swap attack and defense, like in the original game.
+var config int SavedHumanTeam;
+var config int SavedTeamFaction[2];
+
 event InitGame(string Options, out string Error)
 {
 	Super.InitGame(Options, Error);
 	Core = class'UTMCore'.static.Install(self, Options);
+	if ( bDefenseSet && Core != None && SavedHumanTeam >= 0 && SavedHumanTeam <= 1 )
+	{
+		Core.HumanTeamWanted = SavedHumanTeam;
+		Core.TeamFaction[0] = SavedTeamFaction[0];
+		Core.TeamFaction[1] = SavedTeamFaction[1];
+		Log("UTM Assault second half: player stays on team "$SavedHumanTeam);
+	}
 }
 
 function PostBeginPlay()
@@ -50,6 +64,15 @@ function RestartGame()
 	if ( !bDefenseSet )
 	{
 		// first half done: swap sides and play the second half
+		// (same teams and colors, Super saves the config)
+		if ( Core != None )
+		{
+			SavedHumanTeam = Core.HumanTeamWanted;
+			SavedTeamFaction[0] = Core.TeamFaction[0];
+			SavedTeamFaction[1] = Core.TeamFaction[1];
+		}
+		else
+			SavedHumanTeam = -1;
 		Super.RestartGame();
 		return;
 	}
@@ -67,4 +90,5 @@ function bool ChangeTeam(Pawn Other, int NewTeam)
 defaultproperties
 {
 	GameName="UT Millenium Assault"
+	SavedHumanTeam=-1
 }
