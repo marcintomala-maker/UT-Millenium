@@ -9,6 +9,12 @@ starting any feature in either project.
   Never ship an unsigned launcher exe. What works: a `.cmd` launcher plus
   PowerShell scripts shipped as `.txt` and run with `iex (Get-Content -Raw ...)`.
 - Scripts only get blocked when they carry Mark of the Web (downloaded files).
+  This includes our own release zip when it is downloaded from a chat/thread
+  and unzipped without "Unblock" (2026-12-09: the launcher stopped starting
+  after Ania replaced her folder with a zip downloaded from the project).
+  Fix: `Get-ChildItem "<folder>" -Recurse | Unblock-File` in PowerShell, or
+  Properties > Unblock on the zip before unzipping. Files written to the PC
+  through the bridge (device_commit_files) don't get the mark.
 - PowerShell may run in **Constrained Language Mode**: no `Add-Type`, no
   `ArrayList`, no arbitrary .NET. Use cmdlets, `curl.exe`, `tar.exe`,
   `robocopy`, `certutil -hashfile ... SHA256`.

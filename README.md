@@ -41,6 +41,13 @@ Games files and never changes your Steam install.
 4. It creates a "UT Millenium" Desktop shortcut with the UT icon. Later starts
    show a small LOADING window that closes when the menu is up.
 
+**Windows blocks the launcher?** The zip was unzipped without Unblock, so every
+file carries Windows' "downloaded from the internet" mark (Mark of the Web) and
+Smart App Control refuses to run the `.cmd`/PowerShell parts. Fix in place,
+from a PowerShell window (adjust the path if needed):
+
+    Get-ChildItem "$env:USERPROFILE\Desktop\UT Millenium" -Recurse | Unblock-File
+
 `UT Millenium Launcher.cmd /setup` redoes the setup (for example after moving UT).
 
 The launcher is a plain `.cmd` script rather than an exe. Windows 11 Smart

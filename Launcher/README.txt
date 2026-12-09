@@ -75,6 +75,14 @@ KEYS (change them in Settings > Key Bindings)
 - Hold Tab for the scoreboard. T or Enter to chat, Y to chat with your team.
 
 IF SOMETHING GOES WRONG
+- Windows blocks the launcher / nothing happens when you double-click it:
+  you unzipped a downloaded zip without ticking "Unblock" first, so Windows
+  (Smart App Control) treats the files as "from the internet". Fix it once:
+  open PowerShell (Start menu, type PowerShell, Enter) and paste this line:
+    Get-ChildItem "$env:USERPROFILE\Desktop\UT Millenium" -Recurse | Unblock-File
+  (change the path if your UT Millenium folder is somewhere else), then
+  start the launcher again. Or: delete the folder, right-click the zip >
+  Properties > tick "Unblock" > OK, and unzip it again.
 - UT Millenium tells you in plain words. Details are in launcher.log here.
 - To set everything up again from scratch, delete the "Game" folder in here
   and start the launcher again.

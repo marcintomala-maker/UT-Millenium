@@ -8,6 +8,9 @@
   Tested on Linux (469e, AS-HiSpeed, scripted end of the first half):
   old code put a faction-less player on the attacking team again in 2 of 4
   runs; with the fix 8 of 8 runs kept the color and swapped roles.
+- README (player and repo): what to do when Windows blocks the launcher
+  (unzipped without Unblock): one PowerShell line with Unblock-File.
+  Lessons and delivery checklist updated.
 
 ## 2026-12-04
 - Project setup files: CLAUDE.md, docs/LESSONS.md, docs/DELIVERY.md,

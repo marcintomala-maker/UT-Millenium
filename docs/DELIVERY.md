@@ -9,4 +9,8 @@
 5. Stage the delivered files back and compare md5 with the build.
 6. Commit + push to the mod's repo (feature branch; merge after Marcin confirms).
 7. Update `CHANGELOG.md`, and `DECISIONS.md` if something was decided.
-8. Report: what changed, what was tested and how, what is untested.
+8. When a release zip is attached to a message, say in the same message that
+   the PC copy is already updated, and that a downloaded zip must be
+   unblocked (Properties > Unblock) before unzipping, or Smart App Control
+   blocks the launcher. See README "Windows blocks the launcher?".
+9. Report: what changed, what was tested and how, what is untested.
