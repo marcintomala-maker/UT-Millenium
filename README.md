@@ -1,4 +1,4 @@
-# UT Millenium
+# UT Millennium
 
 A quick-play front end for **Unreal Tournament (1999, GOTY)**, built for players
 who want a match *now*. It needs your own copy of the game: it ships no Epic
@@ -31,20 +31,20 @@ Games files and never changes your Steam install.
 ## Install (players)
 
 1. Unzip the download anywhere (Extract All). No Unblock step is needed.
-2. Run `UT Millenium` (Godot's official signed program with our start
+2. Run `UT Millennium` (Godot's official signed program with our start
    window, see `docs/GODOT-LAUNCHER.md`) and confirm your Unreal Tournament
    folder. Steam and GOG installs are found automatically (registry, Steam
    libraries, then the usual folders on drives C to H); otherwise drag the
    folder into the window.
 3. The launcher downloads the free OldUnreal 469e patch (101 MB, checksum
-   verified) and builds a private `Game` folder in `UT Millenium Data`. If the
+   verified) and builds a private `Game` folder in `UT Millennium Data`. If the
    UT install already runs 469e, its files are used and nothing is downloaded.
    Offline: put `OldUnreal-UTPatch469e-Windows-x86.zip` in Downloads first.
-4. It creates a "UT Millenium" Desktop shortcut with the UT icon. Later starts
+4. It creates a "UT Millennium" Desktop shortcut with the UT icon. Later starts
    show a start screen with the Tournament ladder artwork and a random map or
    team story from UT, which closes when the menu is up.
 
-`UT Millenium Data\UT Millenium Launcher.cmd /setup` redoes the setup (for example after moving UT).
+`UT Millennium Data\UT Millennium Launcher.cmd /setup` redoes the setup (for example after moving UT).
 
 Everything of ours is a `.cmd` script, PowerShell text files and game data,
 not an exe: Windows 11 Smart App Control blocks new unsigned programs. The
@@ -57,7 +57,7 @@ only exe shipped is Godot's own signed program, unchanged (DECISIONS
 |---|---|
 | `UTMillenium/Classes` | UnrealScript source of the mod package |
 | `UTMillenium/UTMillenium.int` | Mutator registrations |
-| `Launcher/` | Windows launcher (`UT Millenium Launcher.cmd`, shipped in `UT Millenium Data`); its PowerShell helpers (`ps/`) ship as `UT Millenium Data/Mod/*.txt`; `godot/` is the start window |
+| `Launcher/` | Windows launcher (`UT Millennium Launcher.cmd`, shipped in `UT Millennium Data`); its PowerShell helpers (`ps/`) ship as `UT Millennium Data/Mod/*.txt`; `godot/` is the start window |
 | `Tools/` | `ucc_make_linux.py` (compile with the Linux UCC), `make_dist.sh` (player folder + zip) |
 
 ## Building
@@ -66,12 +66,12 @@ only exe shipped is Godot's own signed program, unchanged (DECISIONS
 install next to `System`, add `EditPackages=UTMillenium` to the
 `[Editor.EditorEngine]` section, and run `ucc make`. On Linux,
 `Tools/ucc_make_linux.py` runs the 469e `ucc-bin` and answers its v436
-compatibility prompts. UT Millenium targets 469e only.
+compatibility prompts. UT Millennium targets 469e only.
 
 **Release folder**: `Tools/make_dist.sh <UTMillenium.u> <outdir>` builds
-`UT Millenium.exe` (Godot 4.8's signed program, downloaded and SHA-512
-checked), `UT Millenium.pck` (the start window, packed with the Godot Linux
-editor), `README.txt`, and `UT Millenium Data` with the launcher, Godot's
+`UT Millennium.exe` (Godot 4.8's signed program, downloaded and SHA-512
+checked), `UT Millennium.pck` (the start window, packed with the Godot Linux
+editor), `README.txt`, and `UT Millennium Data` with the launcher, Godot's
 license and `Mod/` (`UTMillenium.u`, `UTMillenium.int`, and the
 `Launcher/ps/*.ps1` files renamed to `.txt`), plus the zip.
 `--no-godot` builds the old plain `.cmd` zip with `HOW TO RUN.txt`.
@@ -85,4 +85,4 @@ license and `Mod/` (`UTMillenium.u`, `UTMillenium.int`, and the
 - Start window: runs on the Godot Engine (MIT license)
 
 Unreal and Unreal Tournament are trademarks of Epic Games, Inc.
-UT Millenium is a free fan project and isn't made or endorsed by Epic Games.
+UT Millennium is a free fan project and isn't made or endorsed by Epic Games.

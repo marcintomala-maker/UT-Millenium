@@ -15,6 +15,7 @@ var string TipLine[8];
 var float S, OX, OY;
 
 var Texture LogoTex[3], BackTex, TrophyTex;
+var bool bBackTiled;
 var Font HugeFont;
 
 var localized string TierText[3];
@@ -97,7 +98,11 @@ function Created()
 	LogoTex[0] = Texture(DynamicLoadObject("Logo.UTLogo1", class'Texture'));
 	LogoTex[1] = Texture(DynamicLoadObject("Logo.UTLogo2", class'Texture'));
 	LogoTex[2] = Texture(DynamicLoadObject("Logo.UTLogo3", class'Texture'));
-	BackTex    = Texture(DynamicLoadObject("MenuGr.rmetal", class'Texture'));
+	// dark green brushed metal from UT's own textures (tiles seamlessly); the old menu metal if it's missing
+	BackTex    = Texture(DynamicLoadObject("UTtech1.Base.panelbase2", class'Texture'));
+	bBackTiled = BackTex != None;
+	if ( BackTex == None )
+		BackTex = Texture(DynamicLoadObject("MenuGr.rmetal", class'Texture'));
 	TrophyTex  = Texture(DynamicLoadObject("UTMenu.Skins.TrophyChal", class'Texture'));
 }
 
@@ -240,8 +245,17 @@ function Paint(Canvas C, float X, float Y)
 	DrawStretchedTexture(C, 0, 0, WinWidth, WinHeight, Texture'UMenu.MenuBlack');
 	if ( BackTex != None )
 	{
-		SetColor(C, 90, 90, 90);
-		DrawStretchedTexture(C, OX, OY, 360*S, 656*S, BackTex);
+		if ( bBackTiled )
+		{
+			// one 256x256 tile per 128x128 menu units
+			SetColor(C, 255, 255, 255);
+			DrawStretchedTextureSegment(C, OX, OY, 360*S, 656*S, 0, 0, 720, 1312, BackTex);
+		}
+		else
+		{
+			SetColor(C, 90, 90, 90);
+			DrawStretchedTexture(C, OX, OY, 360*S, 656*S, BackTex);
+		}
 	}
 
 	// logo (three 256x256 pieces side by side)
@@ -251,7 +265,7 @@ function Paint(Canvas C, float X, float Y)
 			DrawStretchedTexture(C, OX + (48 + i*88)*S, OY, 88*S, 88*S, LogoTex[i]);
 
 	SetColor(C, 255, 190, 0);
-	DrawCentered(C, "MILLENIUM", 180, 97, 24);
+	DrawCentered(C, "MILLENNIUM", 180, 97, 24);
 	SetColor(C, 200, 200, 200);
 	DrawCentered(C, BylineText, 180, 124, 9);
 
@@ -513,7 +527,7 @@ defaultproperties
 	NoMapsText="No game mode with allowed maps. Turn on a game mode and some maps in Settings."
 	AddMapsText="ADD MAPS"
 	AddMapsTitle="Add Maps"
-	AddMapsQuestion="UT Millenium will close for a moment so you can pick a folder with maps (zip files are fine). It copies all maps from there and starts again. Continue?"
+	AddMapsQuestion="UT Millennium will close for a moment so you can pick a folder with maps (zip files are fine). It copies all maps from there and starts again. Continue?"
 	InProgressText="MATCH IN PROGRESS"
 	InProgressHint="Press ESC to return to game"
 	QuitMatchText="QUIT MATCH"

@@ -134,7 +134,7 @@ function EnterLevel(int M)
 }
 
 //-----------------------------------------------------------------------------
-// UT Millenium defaults, applied once: modern keys, volumes, brightness.
+// UT Millennium defaults, applied once: modern keys, volumes, brightness.
 
 function Bind(string Key, string Command)
 {
@@ -506,12 +506,12 @@ function PrintActionMessage( Canvas C, string BigMessage )
 	F = Font(DynamicLoadObject("LadderFonts.UTLadder16", class'Font'));
 	if ( F != None )
 		C.Font = F;
-	C.StrLen("UT MILLENIUM", XL, YL);
+	C.StrLen("UT MILLENNIUM", XL, YL);
 	C.SetPos(FrameX/2 - XL/2, FrameY/2 + YL * 2);
 	C.DrawColor.R = 160;
 	C.DrawColor.G = 160;
 	C.DrawColor.B = 160;
-	C.DrawText("UT MILLENIUM", false);
+	C.DrawText("UT MILLENNIUM", false);
 }
 
 defaultproperties

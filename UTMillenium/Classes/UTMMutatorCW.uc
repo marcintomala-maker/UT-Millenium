@@ -1,6 +1,6 @@
 //=============================================================================
 // UTMMutatorCW - tick the mutators to use in every match.
-// Lists every mutator the game knows (original UT ones + UT Millenium's).
+// Lists every mutator the game knows (original UT ones + UT Millennium's).
 //=============================================================================
 class UTMMutatorCW extends UWindowDialogClientWindow;
 
@@ -64,7 +64,7 @@ function Created()
 }
 
 // Original UT allows only one weapon arena (InstaGib, Rocket Arena...) at a
-// time; UT Millenium does the same for its zombie mutators.
+// time; UT Millennium does the same for its zombie mutators.
 function int GroupOf(string ClassName)
 {
 	local class<Mutator> M;

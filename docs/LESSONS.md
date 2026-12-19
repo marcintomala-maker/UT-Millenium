@@ -1,6 +1,6 @@
-# Lessons learned (UT Millenium, Nov-Dec 2026)
+# Lessons learned (UT Millennium, Nov-Dec 2026)
 
-Hard-won facts from building UT Millenium on Marcin's Windows 11 PC. Read before
+Hard-won facts from building UT Millennium on Marcin's Windows 11 PC. Read before
 starting any feature in either project.
 
 ## Windows 11

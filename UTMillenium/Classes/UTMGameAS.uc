@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMGameAS - Assault, UT Millenium style: one match, then back to the menu.
+// UTMGameAS - Assault, UT Millennium style: one match, then back to the menu.
 //=============================================================================
 class UTMGameAS extends Assault;
 
@@ -89,6 +89,6 @@ function bool ChangeTeam(Pawn Other, int NewTeam)
 
 defaultproperties
 {
-	GameName="UT Millenium Assault"
+	GameName="UT Millennium Assault"
 	SavedHumanTeam=-1
 }

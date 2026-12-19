@@ -1,7 +1,7 @@
 # Godot start window (default build since 2026-12-19)
 
 Ania 2026-12-19: "lets make it our default way of booting up the app ... just
-like in Jedi Millenium". Copied from Jedi Millennium (`docs/GODOT-LAUNCHER.md`
+like in Jedi Millennium". Copied from Jedi Millennium (`docs/GODOT-LAUNCHER.md`
 in github.com/marcintomala-maker/Jedi-Millennium, where it was tested on
 Ania's PC with Smart App Control ON from a browser download on 2026-12-15).
 `Tools/make_dist.sh` builds it; `--no-godot` builds the old plain `.cmd` zip.
@@ -12,8 +12,8 @@ downloaded zip, and Smart App Control then refuses our `.cmd` and PowerShell
 parts. No script can fix that itself. Godot's official **editor** program is
 signed (Prehensile Tales B.V., Certum CA), so Smart App Control lets it run
 even with the mark. (Godot's export templates, i.e. normal exported games,
-are not signed.) We ship that program unchanged, renamed `UT Millenium.exe`,
-plus our start window as `UT Millenium.pck` (data). Godot loads
+are not signed.) We ship that program unchanged, renamed `UT Millennium.exe`,
+plus our start window as `UT Millennium.pck` (data). Godot loads
 `<exe name>.pck` from its own folder by itself, so a double-click runs our
 window, not the editor. Changing the exe (icon, resources) would break the
 signature, so File Explorer shows Godot's icon; the Desktop shortcut has
@@ -21,12 +21,12 @@ UT's icon.
 
 ## Player folder
 ```
-UT Millenium/
-  UT Millenium.exe          Godot 4.8 editor, signed, renamed only
-  UT Millenium.pck          our start window (hidden in the zip)
+UT Millennium/
+  UT Millennium.exe          Godot 4.8 editor, signed, renamed only
+  UT Millennium.pck          our start window (hidden in the zip)
   README.txt
-  UT Millenium Data/
-    UT Millenium Launcher.cmd
+  UT Millennium Data/
+    UT Millennium Launcher.cmd
     Godot LICENSE.txt, Godot COPYRIGHT.txt
     Mod/ ...
 ```
@@ -37,16 +37,16 @@ see the exe.
 ## What the window does (`Launcher/godot/main.gd`)
 1. Borderless 960x540 window, no Godot logo. Picture: the Tournament ladder
    artwork (`UTMenu.Skins.Ladr11..34`, 4 x 3 tiles) with the UT logo
-   (`Logo.UTLogo1..3`) and "MILLENIUM". The pictures are exported once from
+   (`Logo.UTLogo1..3`) and "MILLENNIUM". The pictures are exported once from
    the player's own files by the launcher (`:splash`, OldUnreal `ucc
-   batchexport ... texture png`) into `UT Millenium Data\Game\Splash`.
-   Before that (very first start): black screen with "UT MILLENIUM".
+   batchexport ... texture png`) into `UT Millennium Data\Game\Splash`.
+   Before that (very first start): black screen with "UT MILLENNIUM".
 2. A random map description (`MapTitle`/`MapDescription`) or team bio
    (`TeamName`/`TeamBio`) read from the player's own `Botpack.int`
    (private copy first, then the UT folder, then common Steam/GOG folders).
 3. First start only: Windows' own PowerShell runs `Unblock-File` on our
-   folder and hides `UT Millenium.pck`, then writes
-   `UT Millenium Data\unblocked.ok`.
+   folder and hides `UT Millennium.pck`, then writes
+   `UT Millennium Data\unblocked.ok`.
 4. Set up already: starts the `.cmd` without a console window
    (`UTM_FROMWINDOW=1`) and stays up as the loading screen ("LOADING...")
    until the game log shows the menu (`UTM EnterLevel mode=0`), a problem
@@ -62,7 +62,7 @@ see the exe.
   Tales / Certum signature block (signature not verified on Windows here).
   Zip 70 MB (was 94 KB); the exe is 160 MB unzipped. `.pck` entry is marked
   Hidden in the zip.
-- Window: Godot 4.8 Linux build renamed `UT Millenium` loads the same pck,
+- Window: Godot 4.8 Linux build renamed `UT Millennium` loads the same pck,
   under Xvfb + llvmpipe. With stand-in pictures (numbered test tiles, not UT
   art) the 4 x 3 ladder and 3 logo tiles land in the right order; flavor text
   came from 469e's `Botpack.int`; LOADING shows; the window closed 1.3 s

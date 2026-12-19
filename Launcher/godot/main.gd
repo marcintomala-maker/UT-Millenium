@@ -1,18 +1,18 @@
-# UT Millenium start window.
+# UT Millennium start window.
 # 1. Shows the picture of UT's Tutorial map (exported once from the player's
-#    own game files into "UT Millenium Data\Game\Splash" by the launcher;
+#    own game files into "UT Millennium Data\Game\Splash" by the launcher;
 #    the ladder artwork if that's missing), the title and a short line.
 #    No game art is shipped.
 # 2. First start only: removes Windows' "downloaded from the internet" mark
 #    from our folder (so nobody has to tick "Unblock" on the zip) and hides
-#    "UT Millenium.pck" (Godot only finds it next to this program).
+#    "UT Millennium.pck" (Godot only finds it next to this program).
 # 3. Set up already: starts the launcher without a window and stays up as the
-#    loading screen until UT Millenium's menu is up.
+#    loading screen until UT Millennium's menu is up.
 #    Not set up yet: opens the launcher's setup window and closes.
 extends Control
 
-const DATA := "UT Millenium Data"
-const CMD := "UT Millenium Data/UT Millenium Launcher.cmd"
+const DATA := "UT Millennium Data"
+const CMD := "UT Millennium Data/UT Millennium Launcher.cmd"
 const MENU_LINE := "UTM EnterLevel mode=0"   # the game writes this when the menu is up
 const MAX_WAIT := 120.0                      # seconds; the game keeps loading anyway
 
@@ -98,7 +98,7 @@ func _build_window() -> void:
 	var punchy := SystemFont.new()   # Windows' own Impact if it's there, else the default font
 	punchy.font_names = PackedStringArray(["Impact", "Arial Black", "Sans-Serif"])
 	var title := Label.new()
-	title.text = "UT MILLENIUM"
+	title.text = "UT MILLENNIUM"
 	title.add_theme_font_override("font", punchy)
 	title.add_theme_font_size_override("font_size", 64)
 	title.add_theme_color_override("font_color", GOLD)
@@ -227,7 +227,7 @@ func _run() -> void:
 		status.text = "First time setup: a window opens to find Unreal Tournament."
 		var spid := _start_cmd(cmd, true)
 		if spid <= 0:
-			status.text = "Windows didn't let UT Millenium start."
+			status.text = "Windows didn't let UT Millennium start."
 		await get_tree().create_timer(2.5 if spid > 0 else 8.0).timeout
 		get_tree().quit()
 		return
@@ -241,7 +241,7 @@ func _run() -> void:
 	OS.set_environment("UTM_FROMWINDOW", "1")
 	var pid := _start_cmd(cmd, false)
 	if pid <= 0:
-		status.text = "Windows didn't let UT Millenium start."
+		status.text = "Windows didn't let UT Millennium start."
 		await get_tree().create_timer(8.0).timeout
 		get_tree().quit(1)
 		return
@@ -263,7 +263,7 @@ func _start_cmd(cmd: String, console: bool) -> int:
 
 # Removes the "downloaded from the internet" mark from every file in our folder
 # (Windows' own Unblock-File, run by Windows' own PowerShell), and hides our
-# .pck so the folder shows only "UT Millenium", the README and the Data folder.
+# .pck so the folder shows only "UT Millennium", the README and the Data folder.
 func _unblock(dir: String, pck: String) -> void:
 	if OS.get_name() != "Windows":
 		return

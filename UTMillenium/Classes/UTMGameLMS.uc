@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMGameLMS - Last Man Standing, UT Millenium style: one match, then back to the menu.
+// UTMGameLMS - Last Man Standing, UT Millennium style: one match, then back to the menu.
 //=============================================================================
 class UTMGameLMS extends LastManStanding;
 
@@ -44,5 +44,5 @@ function RestartGame()
 
 defaultproperties
 {
-	GameName="UT Millenium Last Man Standing"
+	GameName="UT Millennium Last Man Standing"
 }
