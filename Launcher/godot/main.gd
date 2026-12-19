@@ -1,8 +1,8 @@
 # UT Millenium start window.
-# 1. Shows Unreal Tournament's own ladder artwork and logo (exported once from
-#    the player's own game files into "UT Millenium Data\Game\Splash" by the
-#    launcher) and a random map description or team bio from the player's own
-#    Botpack.int. No game art or text is shipped.
+# 1. Shows the picture of UT's Tutorial map (exported once from the player's
+#    own game files into "UT Millenium Data\Game\Splash" by the launcher;
+#    the ladder artwork if that's missing), the title and a short line.
+#    No game art is shipped.
 # 2. First start only: removes Windows' "downloaded from the internet" mark
 #    from our folder (so nobody has to tick "Unblock" on the zip) and hides
 #    "UT Millenium.pck" (Godot only finds it next to this program).
@@ -15,16 +15,6 @@ const DATA := "UT Millenium Data"
 const CMD := "UT Millenium Data/UT Millenium Launcher.cmd"
 const MENU_LINE := "UTM EnterLevel mode=0"   # the game writes this when the menu is up
 const MAX_WAIT := 120.0                      # seconds; the game keeps loading anyway
-const UT_GUESSES := [
-	"C:/Program Files (x86)/Steam/steamapps/common/Unreal Tournament",
-	"C:/Program Files/Steam/steamapps/common/Unreal Tournament",
-	"C:/Steam/steamapps/common/Unreal Tournament",
-	"D:/Steam/steamapps/common/Unreal Tournament",
-	"D:/SteamLibrary/steamapps/common/Unreal Tournament",
-	"C:/GOG Games/Unreal Tournament GOTY",
-	"C:/Program Files (x86)/GOG Galaxy/Games/Unreal Tournament GOTY",
-	"C:/UnrealTournament",
-]
 
 var base_dir := ""
 var game_dir := ""
@@ -59,78 +49,98 @@ func _unhandled_input(event: InputEvent) -> void:
 # ---------------------------------------------------------------------------
 # The window
 
+const GOLD := Color(1.0, 0.78, 0.15)
+const LINES := [
+	"Welcome to the Tournament, Contender.",
+	"Welcome, Contender. Try not to die.",
+	"The arena is ready. Are you?",
+	"Contender, your match awaits.",
+	"Fight well. The crowd is watching.",
+	"Frag first. Ask questions later.",
+	"Win the crowd. Win the Tournament.",
+	"Liandri thanks you for your sacrifice.",
+]
+
 func _build_window() -> void:
 	var bg := ColorRect.new()
-	bg.color = Color.BLACK
+	bg.color = Color(0.02, 0.03, 0.02)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var tiles := _splash_tiles()
-	var ladder := _ladder_art(tiles)
-	if ladder:
+	var art := _map_picture()
+	if art == null:
+		art = _ladder_art(_splash_tiles())
+	if art:
+		# soft, dark backdrop from the same picture
+		var back := TextureRect.new()
+		back.texture = art
+		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		back.set_anchors_preset(Control.PRESET_FULL_RECT)
+		back.modulate = Color(0.28, 0.3, 0.28)
+		add_child(back)
+		# the picture itself, framed, on the left
+		var frame := ColorRect.new()
+		frame.color = GOLD
+		frame.position = Vector2(56, 86)
+		frame.size = Vector2(372, 372)
+		add_child(frame)
 		var pic := TextureRect.new()
-		pic.texture = ladder
+		pic.texture = art
 		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+		pic.position = Vector2(59, 89)
+		pic.size = Vector2(366, 366)
+		pic.clip_contents = true
 		add_child(pic)
-	var shade := ColorRect.new()   # darker band at the bottom so the text reads well
-	shade.color = Color(0, 0, 0, 0.72)
-	shade.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	shade.offset_top = -200
-	add_child(shade)
-
-	var logo_ok := true
-	for i in 3:
-		if not tiles.has("utlogo%d" % (i + 1)):
-			logo_ok = false
-	var title_y := 30.0
-	if logo_ok:
-		var size := 112.0
-		var x0 := (960.0 - size * 3.0) / 2.0
-		for i in 3:
-			var t := TextureRect.new()
-			t.texture = tiles["utlogo%d" % (i + 1)]
-			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			t.stretch_mode = TextureRect.STRETCH_SCALE
-			t.position = Vector2(x0 + size * i, 24)
-			t.size = Vector2(size, size)
-			add_child(t)
-		title_y = 24 + size
+	var x := 470.0 if art else 0.0
+	var w := 450.0 if art else 960.0
+	var align := HORIZONTAL_ALIGNMENT_LEFT if art else HORIZONTAL_ALIGNMENT_CENTER
+	var punchy := SystemFont.new()   # Windows' own Impact if it's there, else the default font
+	punchy.font_names = PackedStringArray(["Impact", "Arial Black", "Sans-Serif"])
 	var title := Label.new()
-	title.text = "MILLENIUM" if logo_ok else "UT MILLENIUM"
-	title.add_theme_font_size_override("font_size", 44 if logo_ok else 60)
-	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.2))
+	title.text = "UT MILLENIUM"
+	title.add_theme_font_override("font", punchy)
+	title.add_theme_font_size_override("font_size", 64)
+	title.add_theme_color_override("font_color", GOLD)
 	title.add_theme_color_override("font_outline_color", Color.BLACK)
 	title.add_theme_constant_override("outline_size", 10)
-	title.position = Vector2(0, title_y)
-	title.size = Vector2(960, 70)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.position = Vector2(x, 150)
+	title.size = Vector2(w, 90)
+	title.horizontal_alignment = align
 	add_child(title)
-
-	var flavor := _flavor()
-	var head := Label.new()
-	head.text = flavor[0]
-	head.add_theme_font_size_override("font_size", 22)
-	head.add_theme_color_override("font_color", Color(1.0, 0.82, 0.2))
-	head.position = Vector2(60, 540 - 186)
-	head.size = Vector2(840, 30)
-	add_child(head)
-	var body := Label.new()
-	body.text = flavor[1]
-	body.add_theme_font_size_override("font_size", 17)
-	body.add_theme_color_override("font_color", Color(0.9, 0.9, 0.9))
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.max_lines_visible = 5
-	body.position = Vector2(60, 540 - 152)
-	body.size = Vector2(840, 110)
-	add_child(body)
+	var bar := ColorRect.new()   # thin gold line under the title
+	bar.color = GOLD
+	bar.size = Vector2(120, 4)
+	bar.position = Vector2(x + 4 if art else 420.0, 244)
+	add_child(bar)
+	var line := Label.new()
+	line.text = LINES[randi() % LINES.size()]
+	line.add_theme_font_size_override("font_size", 26)
+	line.add_theme_color_override("font_color", Color(0.95, 0.95, 0.95))
+	line.add_theme_color_override("font_outline_color", Color.BLACK)
+	line.add_theme_constant_override("outline_size", 6)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	line.position = Vector2(x + 2, 262)
+	line.size = Vector2(w - 20, 80)
+	line.horizontal_alignment = align
+	add_child(line)
 	status = Label.new()
 	status.text = "Starting..."
-	status.add_theme_font_size_override("font_size", 20)
-	status.add_theme_color_override("font_color", Color(1.0, 0.82, 0.2))
-	status.position = Vector2(60, 540 - 38)
-	status.size = Vector2(840, 30)
+	status.add_theme_font_size_override("font_size", 18)
+	status.add_theme_color_override("font_color", GOLD)
+	status.position = Vector2(x + 2, 410)
+	status.size = Vector2(w - 20, 30)
+	status.horizontal_alignment = align
 	add_child(status)
+
+# The Tutorial map's own picture (the one the game shows for the map),
+# exported once from the player's files by the launcher.
+func _map_picture() -> Texture2D:
+	var f := game_dir.path_join("Splash/map.png")
+	if not FileAccess.file_exists(f):
+		return null
+	var img := Image.load_from_file(f)
+	return ImageTexture.create_from_image(img) if img else null
 
 # Textures the launcher exported from the player's own UT files with the
 # OldUnreal ucc tool (names like "Skins.Ladr11.png" or "UTLogo1.png").
@@ -174,79 +184,6 @@ func _ladder_art(tiles: Dictionary) -> Texture2D:
 				img.resize(tw, th)
 			art.blit_rect(img, Rect2i(0, 0, tw, th), Vector2i(c * tw, r * th))
 	return ImageTexture.create_from_image(art)
-
-# A random map description or team bio from UT's own Botpack.int:
-# [heading, text]. Falls back to a plain line.
-func _flavor() -> Array:
-	var items := []
-	for f in _botpack_places():
-		if FileAccess.file_exists(f):
-			items = _read_flavor(f)
-			if items.size() > 0:
-				break
-	if items.is_empty():
-		return ["Quick Play for Unreal Tournament (1999)", "Pick EASY, MEDIUM or HARD and you're in a match."]
-	return items[randi() % items.size()]
-
-func _botpack_places() -> Array:
-	var places := [game_dir.path_join("System/Botpack.int")]
-	var saved := game_dir.path_join("utpath.txt")
-	if FileAccess.file_exists(saved):
-		var ut := FileAccess.get_file_as_string(saved).strip_edges().replace("\\", "/")
-		if ut != "":
-			places.append(ut.path_join("System/Botpack.int"))
-	for g in UT_GUESSES:
-		places.append(g.path_join("System/Botpack.int"))
-	return places
-
-func _read_flavor(path: String) -> Array:
-	var raw := FileAccess.get_file_as_bytes(path)
-	var text := ""
-	if raw.size() >= 2 and raw[0] == 0xFF and raw[1] == 0xFE:
-		text = raw.slice(2).get_string_from_utf16()
-	else:
-		if raw.size() >= 3 and raw[0] == 0xEF and raw[1] == 0xBB and raw[2] == 0xBF:
-			raw = raw.slice(3)
-		text = raw.get_string_from_utf8()
-		if text == "":   # old Windows text (not UTF-8): keep the plain letters
-			var ascii := PackedByteArray()
-			for b in raw:
-				ascii.append(b if b < 128 else 32)
-			text = ascii.get_string_from_ascii()
-	var out := []
-	var titles := {}
-	var descs := {}
-	var team := ""
-	for line in text.split("\n"):
-		line = line.strip_edges()
-		if line.begins_with("["):
-			for k in descs:
-				if titles.has(k):
-					out.append(["Tournament map: " + titles[k], descs[k]])
-			titles = {}
-			descs = {}
-			team = ""
-			continue
-		var eq := line.find("=")
-		if eq < 0:
-			continue
-		var key := line.substr(0, eq)
-		var val := line.substr(eq + 1).strip_edges().trim_prefix("\"").trim_suffix("\"")
-		if val == "":
-			continue
-		if key.begins_with("MapTitle["):
-			titles[key.substr(9)] = val
-		elif key.begins_with("MapDescription["):
-			descs[key.substr(15)] = val
-		elif key == "TeamName":
-			team = val
-		elif key == "TeamBio" and team != "":
-			out.append(["Team: " + team, val])
-	for k in descs:
-		if titles.has(k):
-			out.append(["Tournament map: " + titles[k], descs[k]])
-	# long texts don't fit the window
-	return out.filter(func(i): return i[1].length() <= 380)
 
 # Window and taskbar icon: Unreal Tournament's own icon, taken from the
 # player's private game copy and saved as a picture once. Needs PowerShell's

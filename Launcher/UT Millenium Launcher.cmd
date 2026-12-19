@@ -215,7 +215,7 @@ call :fail "UT Millenium couldn't get its settings ready." "Please start it agai
 call :showproblem
 exit /b 1
 :launch
-if not exist "%GAME%\Splash\done.txt" call :splash
+if not exist "%GAME%\Splash\done2.txt" call :splash
 echo launching>> "%LOG%"
 start "" /wait /d "%GAME%\System" "%GAME%\System\UnrealTournament.exe" %MENU% -forcelogflush
 echo game closed>> "%LOG%"
@@ -237,8 +237,8 @@ if errorlevel 1 exit /b 1
 exit /b 0
 
 rem --------------------------------------------------------------------------
-rem  Once: the start window's pictures (the Tournament ladder artwork and the
-rem  UT logo), exported from the player's own game files with the OldUnreal
+rem  Once: the start window's pictures (the Tutorial map's picture, plus the
+rem  Tournament ladder artwork in case that's missing), exported from the player's own game files with the OldUnreal
 rem  ucc tool. They stay on this PC and are never shipped.
 :splash
 set "SPL=%GAME%\Splash"
@@ -246,13 +246,21 @@ if exist "%SPL%" rmdir /s /q "%SPL%"
 mkdir "%SPL%\_all" 2>nul
 pushd "%GAME%\System"
 ucc.exe batchexport "%GAME%\System\UTMenu.u" texture png "%SPL%\_all" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
-if exist "%UT%\Textures\Logo.utx" ucc.exe batchexport "%UT%\Textures\Logo.utx" texture png "%SPL%\_all" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
 popd
 rem  keep only the pictures the start window uses
 copy /y "%SPL%\_all\*Ladr??.png" "%SPL%\" >nul 2>&1
-copy /y "%SPL%\_all\*UTLogo?.png" "%SPL%\" >nul 2>&1
 rmdir /s /q "%SPL%\_all"
-> "%GAME%\Splash\done.txt" echo 1
+rem  the picture the game shows for the Tutorial map (inside the map file)
+mkdir "%SPL%\_map" 2>nul
+pushd "%GAME%\System"
+for %%M in (DM-Tutorial CTF-Tutorial DM-Oblivion) do if not exist "%SPL%\map.png" if exist "%UT%\Maps\%%M.unr" (
+  ucc.exe batchexport "%UT%\Maps\%%M.unr" texture png "%SPL%\_map" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
+  for %%F in ("%SPL%\_map\*Screenshot*.png" "%SPL%\_map\*Shot*.png") do if not exist "%SPL%\map.png" copy /y "%%~F" "%SPL%\map.png" >nul 2>&1
+  del /q "%SPL%\_map\*.png" >nul 2>&1
+)
+popd
+rmdir /s /q "%SPL%\_map"
+> "%SPL%\done2.txt" echo 1
 exit /b 0
 
 rem --------------------------------------------------------------------------
