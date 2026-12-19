@@ -16,19 +16,17 @@ WHAT YOU NEED
   your Downloads folder and start UT Millenium.
 
 HOW TO START
-1. If you downloaded the zip: right-click it > Properties > tick "Unblock" > OK.
-   (Otherwise Windows blocks the launcher.)
-2. Unzip it anywhere (the Desktop is fine).
-3. Double-click "UT Millenium Launcher".
-4. The first time it finds Unreal Tournament (it asks Steam and GOG, then
+1. Unzip the whole download first (right-click > "Extract All...").
+   Starting it from inside the zip doesn't work. No "Unblock" step needed.
+2. Open the "UT Millenium" folder and double-click "UT Millenium".
+3. The first time it finds Unreal Tournament (it asks Steam and GOG, then
    checks the usual folders on drives C to H) and asks you to confirm (Y).
    If it can't find it, drag your Unreal Tournament folder into the window.
-   It sets everything up inside this "UT Millenium Data" folder.
+   It sets everything up inside the "UT Millenium Data" folder.
    Your Unreal Tournament installation is only read, never changed.
-5. Play! Next time just double-click "UT Millenium Launcher" again, or the
-   "UT Millenium" shortcut (with the UT icon) it puts on your Desktop.
-   A small LOADING window shows while the game starts and closes by itself
-   when the menu appears.
+4. Play! Next time use the "UT Millenium" shortcut (with the UT icon) it
+   puts on your Desktop. A start screen with the Tournament artwork shows
+   while the game loads and closes by itself when the menu appears.
 
 IN THE MENU
 - EASY / MEDIUM / HARD: random game mode, map and bots.
@@ -75,22 +73,26 @@ KEYS (change them in Settings > Key Bindings)
 - Hold Tab for the scoreboard. T or Enter to chat, Y to chat with your team.
 
 IF SOMETHING GOES WRONG
-- Windows blocks the launcher / nothing happens when you double-click it:
-  you unzipped a downloaded zip without ticking "Unblock" first, so Windows
-  (Smart App Control) treats the files as "from the internet". Fix it once:
-  open PowerShell (Start menu, type PowerShell, Enter) and paste this line:
-    Get-ChildItem "$env:USERPROFILE\Desktop\UT Millenium" -Recurse | Unblock-File
-  (change the path if your UT Millenium folder is somewhere else), then
-  start the launcher again. Or: delete the folder, right-click the zip >
-  Properties > tick "Unblock" > OK, and unzip it again.
-- UT Millenium tells you in plain words. Details are in launcher.log here.
-- To set everything up again from scratch, delete the "Game" folder in here
-  and start the launcher again.
+- "Windows protected your PC": click "More info", then "Run anyway".
+- Windows Security says "Unauthorized changes blocked": move the
+  "UT Millenium" folder somewhere else, for example C:\Games, and start it
+  from there.
+- UT Millenium tells you in plain words. Details are in
+  "UT Millenium Data\launcher.log".
+- To set everything up again from scratch, delete the "Game" folder in
+  "UT Millenium Data" and start UT Millenium again.
+
+ABOUT "UT Millenium"
+It is the free Godot program (godotengine.org), not changed and signed by
+its makers, so Windows lets it run. It shows the start screen and opens
+UT Millenium. Its license is in "UT Millenium Data". "UT Millenium.pck"
+next to it is a hidden file with the start screen; it has to stay there.
 
 CREDITS
 Idea and mod design: Marcin "Durago" Tomala.
 OldUnreal 469 update: AnthraX, Higor, Buggie, Dots, Smirftsch and contributors.
 Unreal Tournament (c) 1999-2000 Epic Games, Inc. (with Digital Extremes).
 Mod programming: Claude (Anthropic).
+Start screen: runs on the Godot Engine (godotengine.org), MIT license.
 UT Millenium is a free fan mod, not made or endorsed by Epic Games.
 It contains no Epic Games files; it uses your own copy of the game.
