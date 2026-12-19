@@ -76,7 +76,7 @@ func _build_window() -> void:
 		back.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		back.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		back.set_anchors_preset(Control.PRESET_FULL_RECT)
-		back.modulate = Color(0.28, 0.3, 0.28)
+		back.modulate = Color(0.2, 0.22, 0.2)
 		add_child(back)
 		# the picture itself, framed, on the left
 		var frame := ColorRect.new()
@@ -100,7 +100,10 @@ func _build_window() -> void:
 	var title := Label.new()
 	title.text = "UT MILLENNIUM"
 	title.add_theme_font_override("font", punchy)
-	title.add_theme_font_size_override("font_size", 64)
+	var tsize := 64
+	while tsize > 28 and punchy.get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tsize).x > w - 24:
+		tsize -= 2   # fit the title whatever font Windows gives us
+	title.add_theme_font_size_override("font_size", tsize)
 	title.add_theme_color_override("font_color", GOLD)
 	title.add_theme_color_override("font_outline_color", Color.BLACK)
 	title.add_theme_constant_override("outline_size", 10)

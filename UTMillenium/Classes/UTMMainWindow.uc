@@ -247,9 +247,9 @@ function Paint(Canvas C, float X, float Y)
 	{
 		if ( bBackTiled )
 		{
-			// one 256x256 tile per 128x128 menu units
-			SetColor(C, 255, 255, 255);
-			DrawStretchedTextureSegment(C, OX, OY, 360*S, 656*S, 0, 0, 720, 1312, BackTex);
+			// one 256x256 tile per 256x256 menu units, kept dark with a green touch
+			SetColor(C, 105, 135, 112);
+			DrawStretchedTextureSegment(C, OX, OY, 360*S, 656*S, 0, 0, 360, 656, BackTex);
 		}
 		else
 		{

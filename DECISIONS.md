@@ -2,6 +2,16 @@
 
 Why things are the way they are. Newest first.
 
+- **Name: "UT Millennium" for players, `UTMillenium` inside** (2026-12-19,
+  Ania picked "Only what players see"): renaming the package would reset
+  everyone's stats, settings and key bindings.
+- **Start screen = DM-Tutorial's preview picture + title + one short line**
+  (2026-12-19, Ania): readable in a split second; the ladder artwork and the
+  Botpack.int stories were too busy. The ladder art stays only as a fallback.
+- **Menu background = UTtech1.Base.panelbase2, tiled, darkened** (2026-12-19,
+  Ania asked for a dark / dark-green seamless metal from UT; picked from 15
+  UT texture packages by brightness, contrast and tiling).
+
 - **Start through Godot's signed program** (2026-12-19, Ania: "lets make it
   our default way of booting up the app"): replaces the 2026-12-09 Unblock
   steps. Godot's official editor exe is signed, so Smart App Control runs it

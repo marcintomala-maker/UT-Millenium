@@ -25,7 +25,7 @@ HOW TO START
    It sets everything up inside the "UT Millennium Data" folder.
    Your Unreal Tournament installation is only read, never changed.
 4. Play! Next time use the "UT Millennium" shortcut (with the UT icon) it
-   puts on your Desktop. A start screen with the Tournament artwork shows
+   puts on your Desktop. A start screen with the Tutorial map shows
    while the game loads and closes by itself when the menu appears.
 
 IN THE MENU

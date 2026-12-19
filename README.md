@@ -41,8 +41,8 @@ Games files and never changes your Steam install.
    UT install already runs 469e, its files are used and nothing is downloaded.
    Offline: put `OldUnreal-UTPatch469e-Windows-x86.zip` in Downloads first.
 4. It creates a "UT Millennium" Desktop shortcut with the UT icon. Later starts
-   show a start screen with the Tournament ladder artwork and a random map or
-   team story from UT, which closes when the menu is up.
+   show a start screen with the Tutorial map's picture and a short welcome
+   line, which closes when the menu is up.
 
 `UT Millennium Data\UT Millennium Launcher.cmd /setup` redoes the setup (for example after moving UT).
 
