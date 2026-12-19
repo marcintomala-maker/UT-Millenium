@@ -24,7 +24,7 @@ function Created()
 {
 	Super.Created();
 
-	Add(0, "UT MILLENIUM");
+	Add(0, "UT MILLENNIUM");
 	Add(1, "Idea and Mod Design");
 	Add(2, "Marcin \"Durago\" Tomala");
 	Add(4, "");
@@ -51,7 +51,7 @@ function Created()
 	Add(3, "credits.Wall.Credit_6");
 	Add(4, "");
 
-	Add(2, "Unreal and Unreal Tournament are trademarks of Epic Games, Inc. UT Millenium is a free fan mod. It needs your own copy of Unreal Tournament and is not made or endorsed by Epic Games.");
+	Add(2, "Unreal and Unreal Tournament are trademarks of Epic Games, Inc. UT Millennium is a free fan mod. It needs your own copy of Unreal Tournament and is not made or endorsed by Epic Games.");
 	Add(4, "");
 
 	Add(1, "Mod Programming");

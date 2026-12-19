@@ -1,15 +1,15 @@
 @echo off
 rem ==========================================================================
-rem  UT Millenium Launcher (lives in "UT Millenium Data"; players start it
-rem  through "UT Millenium", the start window next to the Data folder)
+rem  UT Millennium Launcher (lives in "UT Millennium Data"; players start it
+rem  through "UT Millennium", the start window next to the Data folder)
 rem  First run: finds Unreal Tournament, gets the free OldUnreal 469e patch,
-rem  and builds a private game folder inside "UT Millenium Data".
+rem  and builds a private game folder inside "UT Millennium Data".
 rem  Your Unreal Tournament installation (Steam, GOG, CD) is only read, never changed.
 rem  After that the game starts silently (no window), logging to
-rem  "UT Millenium Data\launcher.log".
+rem  "UT Millennium Data\launcher.log".
 rem ==========================================================================
 setlocal EnableExtensions DisableDelayedExpansion
-title UT Millenium
+title UT Millennium
 cd /d "%~dp0"
 set "DATA=%~dp0"
 set "DATA=%DATA:~0,-1%"
@@ -40,14 +40,32 @@ rem  screen itself, so just start the game silently.
 if not defined UTM_FROMWINDOW goto doubleclick
 set "UTM_FROMWINDOW="
 call :migrate
-echo [%date% %time%] start from window %*> "%LOG%"
-if not exist "%GAME%\setup.ok" goto windowsetup
-if not exist "%GAME%\System\UnrealTournament.exe" goto windowsetup
-call :starthidden
+if exist "%BASE%\Game\setup.ok" if not exist "%GAME%" move "%BASE%\Game" "%GAME%" >nul 2>&1
+if exist "%BASE%\Data\%PATCH%" if not exist "%DATA%\%PATCH%" move "%BASE%\Data\%PATCH%" "%DATA%\" >nul 2>&1
+if exist "%BASE%\Add Maps" if not exist "%ADD%" move "%BASE%\Add Maps" "%ADD%" >nul 2>&1
+for %%F in ("UT Millenium.cmd" "launcher.log") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+rem  the launcher moved into the Data folder (start window build): remove the old one next to it
+if /i not "%UTM_SELF%"=="%BASE%\UT Millennium Launcher.cmd" for %%F in ("UT Millennium Launcher.cmd" "UT Millenium Launcher.cmd" "HOW TO RUN.txt") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+if exist "%BASE%\UT Millenium.exe" if not exist "%BASE%\UT Millenium.pck" del /q "%BASE%\UT Millenium.exe" >nul 2>&1
+if exist "%DATA%\README.txt" if exist "%BASE%\README.txt" del /q "%DATA%\README.txt" >nul 2>&1
+if exist "%BASE%\Data" rmdir /s /q "%BASE%\Data" >nul 2>&1
+if exist "%BASE%\Game" if exist "%GAME%\setup.ok" rmdir /s /q "%BASE%\Game" >nul 2>&1
+rem  The name was spelled "UT Millenium" until 2026-12-19. Take over the old
+rem  game folder, stats, settings and added maps: from an old Data folder in
+rem  here, or from an old "UT Millenium" folder next to this one.
+if exist "%GAME%\setup.ok" exit /b 0
+set "OLDDATA="
+if exist "%BASE%\UT Millenium Data\Game\setup.ok" set "OLDDATA=%BASE%\UT Millenium Data"
+if not defined OLDDATA if exist "%BASE%\..\UT Millenium\UT Millenium Data\Game\setup.ok" for %%I in ("%BASE%\..\UT Millenium\UT Millenium Data") do set "OLDDATA=%%~fI"
+if not defined OLDDATA exit /b 0
+if exist "%GAME%" rmdir /s /q "%GAME%" >nul 2>&1
+move "%OLDDATA%\Game" "%GAME%" >nul 2>&1
+if exist "%OLDDATA%\Add Maps" if not exist "%ADD%" move "%OLDDATA%\Add Maps" "%ADD%" >nul 2>&1
+if exist "%OLDDATA%\%PATCH%" if not exist "%DATA%\%PATCH%" move "%OLDDATA%\%PATCH%" "%DATA%\" >nul 2>&1
 exit /b 0
 rem  setup is needed after all: open a normal window for it, let the start window close
 :windowsetup
-start "UT Millenium" "%ComSpec%" /c ""%~f0" /setup"
+start "UT Millennium" "%ComSpec%" /c ""%~f0" /setup"
 > "%DATA%\window.close" echo 1
 exit /b 0
 
@@ -55,7 +73,7 @@ rem --------------------------------------------------------------------------
 rem  Double-click: tidy up older versions, set up if needed, then start
 rem  the game silently and close this window.
 :doubleclick
-mode con: cols=80 lines=26 >nul 2>&1
+mode con: cols=84 lines=26 >nul 2>&1
 call :migrate
 echo [%date% %time%] start %*> "%LOG%"
 if /i "%~1"=="/setup" goto setup
@@ -71,8 +89,8 @@ rem --------------------------------------------------------------------------
 call :banner
 echo(  %ESC%[93mFIRST TIME SETUP%ESC%[0m
 echo(  Works with Unreal Tournament GOTY from Steam or GOG (or the CD).
-echo(  It sets up the game in the "UT Millenium Data" folder and puts a
-echo(  "UT Millenium" shortcut on your Desktop.
+echo(  It sets up the game in the "UT Millennium Data" folder and puts a
+echo(  "UT Millennium" shortcut on your Desktop.
 echo.
 echo(  Looking for Unreal Tournament: Steam and GOG libraries, Program Files,
 echo(  Games and other common folders on drives C, D, E, F, G and H...
@@ -87,7 +105,7 @@ echo(  %ESC%[93mFound Unreal Tournament here:%ESC%[0m
 echo.
 echo     %UT%
 echo.
-echo(  After you press Y, UT Millenium automatically downloads and installs the
+echo(  After you press Y, UT Millennium automatically downloads and installs the
 echo(  free %ESC%[93mOldUnreal 469e community patch%ESC%[0m (101 MB, skipped if you already
 echo(  have it) into its own folder. Your Unreal Tournament files stay untouched.
 echo.
@@ -98,7 +116,7 @@ if defined UT goto haveut
 
 :askut
 echo.
-echo   Please show UT Millenium where Unreal Tournament is installed:
+echo   Please show UT Millennium where Unreal Tournament is installed:
 echo   open that folder in File Explorer, drag it into this window,
 echo   then press Enter.
 echo   (It's the folder that has the System, Maps and Textures folders in it.)
@@ -138,7 +156,7 @@ call :checkzip "%BASE%\%PATCH%"
 if not errorlevel 1 move /y "%BASE%\%PATCH%" "%ZIP%" >nul & goto zipok
 call :checkzip "%USERPROFILE%\Downloads\%PATCH%"
 if not errorlevel 1 copy /y "%USERPROFILE%\Downloads\%PATCH%" "%ZIP%" >nul & goto zipok
-echo(  UT Millenium needs the free %ESC%[93mOldUnreal 469e update%ESC%[0m for Unreal Tournament:
+echo(  UT Millennium needs the free %ESC%[93mOldUnreal 469e update%ESC%[0m for Unreal Tournament:
 echo(  the popular community patch that keeps UT99 running on modern Windows,
 echo(  made by the OldUnreal team (AnthraX, Higor, Buggie, Dots, Smirftsch and
 echo(  contributors). Downloading it once from github.com/OldUnreal (101 MB)...
@@ -147,7 +165,7 @@ curl.exe -L --fail --progress-bar -o "%ZIP%" "%PATCHURL%"
 call :checkzip "%ZIP%"
 if not errorlevel 1 goto zipok
 del /q "%ZIP%" >nul 2>&1
-call :fail "UT Millenium couldn't download the free OldUnreal 469e update (101 MB)." "It's the popular community patch for Unreal Tournament that keeps it running" "on modern Windows, made by the OldUnreal team (AnthraX, Higor, Buggie, Dots," "Smirftsch and contributors). UT Millenium needs it only once." " " "Please connect to the internet and start UT Millenium again." " " "Or download it yourself from github.com/OldUnreal/UnrealTournamentPatches" "(release v469e, file OldUnreal-UTPatch469e-Windows-x86.zip)," "put it into your Downloads folder and start UT Millenium again."
+call :fail "UT Millennium couldn't download the free OldUnreal 469e update (101 MB)." "It's the popular community patch for Unreal Tournament that keeps it running" "on modern Windows, made by the OldUnreal team (AnthraX, Higor, Buggie, Dots," "Smirftsch and contributors). UT Millennium needs it only once." " " "Please connect to the internet and start UT Millennium again." " " "Or download it yourself from github.com/OldUnreal/UnrealTournamentPatches" "(release v469e, file OldUnreal-UTPatch469e-Windows-x86.zip)," "put it into your Downloads folder and start UT Millennium again."
 goto problem
 
 :zipok
@@ -158,7 +176,7 @@ if exist "%GAME%" rmdir /s /q "%GAME%"
 mkdir "%GAME%\_patch"
 tar.exe -xf "%ZIP%" -C "%GAME%\_patch" >> "%LOG%" 2>&1
 if exist "%GAME%\_patch\System\UnrealTournament.exe" goto unpacked
-call :fail "Something went wrong while unpacking the game files." "Please start UT Millenium again. If it happens again, your disk may be full."
+call :fail "Something went wrong while unpacking the game files." "Please start UT Millennium again. If it happens again, your disk may be full."
 goto problem
 :unpacked
 echo(  %ESC%[93m[2/4]%ESC%[0m Update unpacked.
@@ -175,7 +193,7 @@ mkdir "%GAME%\Maps" "%GAME%\Sounds" "%GAME%\Music" "%GAME%\Textures" 2>nul
 copy /y "%GAME%\System\Default.ini" "%GAME%\System\UnrealTournament.ini" >nul
 copy /y "%GAME%\System\DefUser.ini" "%GAME%\System\User.ini" >nul
 if exist "%GAME%\System\UnrealTournament.ini" goto built
-call :fail "Something went wrong while copying the game files." "Please start UT Millenium again. If it happens again, your disk may be full."
+call :fail "Something went wrong while copying the game files." "Please start UT Millennium again. If it happens again, your disk may be full."
 goto problem
 :built
 echo(  %ESC%[93m[3/4]%ESC%[0m Game folder ready (your Unreal Tournament files were only read, not changed).
@@ -185,12 +203,12 @@ set "UTM_GAME=%GAME%"
 call :shortcut
 > "%GAME%\utpath.txt" echo %UT%
 > "%GAME%\setup.ok" echo 1
-if exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Desktop shortcut "UT Millenium" (with the UT icon) created.
-if not exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Windows didn't allow a Desktop shortcut - start "UT Millenium" in this folder.
+if exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Desktop shortcut "UT Millennium" (with the UT icon) created.
+if not exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Windows didn't allow a Desktop shortcut - start "UT Millennium" in this folder.
 echo.
 echo(  %ESC%[92mAll done!%ESC%[0m
 echo.
-echo(  %ESC%[92mStarting UT Millenium... enjoy!%ESC%[0m
+echo(  %ESC%[92mStarting UT Millennium... enjoy!%ESC%[0m
 echo setup ok>> "%LOG%"
 timeout /t 2 /nobreak >nul
 call :starthidden
@@ -204,24 +222,24 @@ echo [%date% %time%] hidden start>> "%LOG%"
 set "UT="
 set /p UT=<"%GAME%\utpath.txt"
 if exist "%UT%\System\Botpack.u" goto hiddenok
-call :fail "UT Millenium can't find your Unreal Tournament folder any more." "Did it move? Start UT Millenium again and it will ask you where it is now."
+call :fail "UT Millennium can't find your Unreal Tournament folder any more." "Did it move? Start UT Millennium again and it will ask you where it is now."
 del /q "%GAME%\setup.ok" >nul 2>&1
 call :showproblem
 exit /b 1
 :hiddenok
 call :update
 if not errorlevel 1 goto launch
-call :fail "UT Millenium couldn't get its settings ready." "Please start it again. If this keeps happening, delete the folder 'UT Millenium Data\Game' and start again (it will set itself up anew)."
+call :fail "UT Millennium couldn't get its settings ready." "Please start it again. If this keeps happening, delete the folder 'UT Millennium Data\Game' and start again (it will set itself up anew)."
 call :showproblem
 exit /b 1
 :launch
-if not exist "%GAME%\Splash\done.txt" call :splash
+if not exist "%GAME%\Splash\done2.txt" call :splash
 echo launching>> "%LOG%"
 start "" /wait /d "%GAME%\System" "%GAME%\System\UnrealTournament.exe" %MENU% -forcelogflush
 echo game closed>> "%LOG%"
 findstr /i /c:"bAddMapsRequest=True" "%GAME%\System\UTMillenium.ini" >nul 2>&1
 if errorlevel 1 exit /b 0
-start "UT Millenium - Add Maps" "%ComSpec%" /c ""%~f0" /addmaps"
+start "UT Millennium - Add Maps" "%ComSpec%" /c ""%~f0" /addmaps"
 exit /b 0
 
 rem --------------------------------------------------------------------------
@@ -237,8 +255,8 @@ if errorlevel 1 exit /b 1
 exit /b 0
 
 rem --------------------------------------------------------------------------
-rem  Once: the start window's pictures (the Tournament ladder artwork and the
-rem  UT logo), exported from the player's own game files with the OldUnreal
+rem  Once: the start window's pictures (the Tutorial map's picture, plus the
+rem  Tournament ladder artwork in case that's missing), exported from the player's own game files with the OldUnreal
 rem  ucc tool. They stay on this PC and are never shipped.
 :splash
 set "SPL=%GAME%\Splash"
@@ -246,18 +264,26 @@ if exist "%SPL%" rmdir /s /q "%SPL%"
 mkdir "%SPL%\_all" 2>nul
 pushd "%GAME%\System"
 ucc.exe batchexport "%GAME%\System\UTMenu.u" texture png "%SPL%\_all" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
-if exist "%UT%\Textures\Logo.utx" ucc.exe batchexport "%UT%\Textures\Logo.utx" texture png "%SPL%\_all" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
 popd
 rem  keep only the pictures the start window uses
 copy /y "%SPL%\_all\*Ladr??.png" "%SPL%\" >nul 2>&1
-copy /y "%SPL%\_all\*UTLogo?.png" "%SPL%\" >nul 2>&1
 rmdir /s /q "%SPL%\_all"
-> "%GAME%\Splash\done.txt" echo 1
+rem  the picture the game shows for the Tutorial map (inside the map file)
+mkdir "%SPL%\_map" 2>nul
+pushd "%GAME%\System"
+for %%M in (DM-Tutorial CTF-Tutorial DM-Oblivion) do if not exist "%SPL%\map.png" if exist "%UT%\Maps\%%M.unr" (
+  ucc.exe batchexport "%UT%\Maps\%%M.unr" texture png "%SPL%\_map" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
+  for %%F in ("%SPL%\_map\*Screenshot*.png" "%SPL%\_map\*Shot*.png") do if not exist "%SPL%\map.png" copy /y "%%~F" "%SPL%\map.png" >nul 2>&1
+  del /q "%SPL%\_map\*.png" >nul 2>&1
+)
+popd
+rmdir /s /q "%SPL%\_map"
+> "%SPL%\done2.txt" echo 1
 exit /b 0
 
 rem --------------------------------------------------------------------------
 :addmaps
-mode con: cols=80 lines=26 >nul 2>&1
+mode con: cols=84 lines=26 >nul 2>&1
 call :banner
 echo(  %ESC%[93mADD MAPS%ESC%[0m
 echo.
@@ -293,7 +319,7 @@ echo.
 if %NMAPS%==0 (echo   No new maps found in the "Add Maps" folder.) else (echo(  %ESC%[92mAdded %NMAPS% new map^(s^).%ESC%[0m They are in the random pick now.)
 echo addmaps %NMAPS%>> "%LOG%"
 echo.
-echo   Starting UT Millenium again...
+echo   Starting UT Millennium again...
 timeout /t 2 /nobreak >nul
 call :banner
 call :starthidden
@@ -305,8 +331,8 @@ rem  Start the silent part without any window.
 :starthidden
 del /q "%GAME%\System\UnrealTournament.log" >nul 2>&1
 del /q "%ERRFILE%" >nul 2>&1
-if not exist "%GAME%\shortcut.ok" call :shortcut
-if defined UTM_ENTRY if not exist "%GAME%\shortcut-window.ok" call :shortcut
+if not exist "%GAME%\shortcut2.ok" call :shortcut
+if defined UTM_ENTRY if not exist "%GAME%\shortcut2-window.ok" call :shortcut
 %PS% "Start-Process -FilePath $env:ComSpec -ArgumentList ('/c ' + [char]34 + [char]34 + $env:UTM_SELF + [char]34 + ' /hidden' + [char]34) -WindowStyle Hidden" >> "%LOG%" 2>&1
 exit /b 0
 
@@ -364,8 +390,8 @@ rem  One time: Desktop shortcut with the Unreal Tournament icon.
 :shortcut
 set "UTM_GAME=%GAME%"
 %PS% "iex (Get-Content -Raw -LiteralPath '%MOD%\shortcut.txt')" >> "%LOG%" 2>&1
-> "%GAME%\shortcut.ok" echo 1
-if defined UTM_ENTRY > "%GAME%\shortcut-window.ok" echo 1
+> "%GAME%\shortcut2.ok" echo 1
+if defined UTM_ENTRY > "%GAME%\shortcut2-window.ok" echo 1
 exit /b 0
 
 rem  Remember a problem in plain words (shown by :problem).
@@ -380,31 +406,31 @@ goto failline
 
 rem  From the silent part: open a window that explains the problem.
 :showproblem
-start "UT Millenium" "%ComSpec%" /c ""%~f0" /problem"
+start "UT Millennium" "%ComSpec%" /c ""%~f0" /problem"
 exit /b 0
 
 :problem
-mode con: cols=80 lines=36 >nul 2>&1
+mode con: cols=84 lines=36 >nul 2>&1
 call :banner
 echo(  %ESC%[91mSorry, something went wrong.%ESC%[0m
 echo.
 if exist "%ERRFILE%" (for /f "usebackq delims=" %%L in ("%ERRFILE%") do echo   %%L)
 echo.
-echo   (Details for the curious: UT Millenium Data\launcher.log)
+echo   (Details for the curious: UT Millennium Data\launcher.log)
 echo.
 pause
 exit /b 1
 
 rem --------------------------------------------------------------------------
-rem  Tidy up files from older UT Millenium versions.
+rem  Tidy up files from older UT Millennium versions.
 :migrate
 if exist "%BASE%\Game\setup.ok" if not exist "%GAME%" move "%BASE%\Game" "%GAME%" >nul 2>&1
 if exist "%BASE%\Data\%PATCH%" if not exist "%DATA%\%PATCH%" move "%BASE%\Data\%PATCH%" "%DATA%\" >nul 2>&1
 if exist "%BASE%\Add Maps" if not exist "%ADD%" move "%BASE%\Add Maps" "%ADD%" >nul 2>&1
-for %%F in ("UT Millenium.cmd" "launcher.log") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+for %%F in ("UT Millennium.cmd" "launcher.log") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
 rem  the launcher moved into the Data folder (start window build): remove the old one next to it
-if /i not "%UTM_SELF%"=="%BASE%\UT Millenium Launcher.cmd" for %%F in ("UT Millenium Launcher.cmd" "HOW TO RUN.txt") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
-if exist "%BASE%\UT Millenium.exe" if not exist "%BASE%\UT Millenium.pck" del /q "%BASE%\UT Millenium.exe" >nul 2>&1
+if /i not "%UTM_SELF%"=="%BASE%\UT Millennium Launcher.cmd" for %%F in ("UT Millennium Launcher.cmd" "HOW TO RUN.txt") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+if exist "%BASE%\UT Millennium.exe" if not exist "%BASE%\UT Millennium.pck" del /q "%BASE%\UT Millennium.exe" >nul 2>&1
 if exist "%DATA%\README.txt" if exist "%BASE%\README.txt" del /q "%DATA%\README.txt" >nul 2>&1
 if exist "%BASE%\Data" rmdir /s /q "%BASE%\Data" >nul 2>&1
 if exist "%BASE%\Game" if exist "%GAME%\setup.ok" rmdir /s /q "%BASE%\Game" >nul 2>&1
@@ -446,15 +472,15 @@ rem --------------------------------------------------------------------------
 :banner
 cls
 echo(
-echo(%ESC%[93m   _   _ _____  ___  ________ _      _      _____ _   _ _____ _   ____  ___%ESC%[0m
-echo(%ESC%[93m  ^| ^| ^| ^|_   _^| ^|  \/  ^|_   _^| ^|    ^| ^|    ^|  ___^| \ ^| ^|_   _^| ^| ^| ^|  \/  ^|%ESC%[0m
-echo(%ESC%[93m  ^| ^| ^| ^| ^| ^|   ^| .  . ^| ^| ^| ^| ^|    ^| ^|    ^| ^|__ ^|  \^| ^| ^| ^| ^| ^| ^| ^| .  . ^|%ESC%[0m
-echo(%ESC%[93m  ^| ^| ^| ^| ^| ^|   ^| ^|\/^| ^| ^| ^| ^| ^|    ^| ^|    ^|  __^|^| . ` ^| ^| ^| ^| ^| ^| ^| ^|\/^| ^|%ESC%[0m
-echo(%ESC%[93m  ^| ^|_^| ^| ^| ^|   ^| ^|  ^| ^|_^| ^|_^| ^|____^| ^|____^| ^|___^| ^|\  ^|_^| ^|_^| ^|_^| ^| ^|  ^| ^|%ESC%[0m
-echo(%ESC%[93m   \___/  \_/   \_^|  ^|_/\___/\_____/\_____/\____/\_^| \_/\___/ \___/\_^|  ^|_/%ESC%[0m
-echo(%ESC%[91m  ---------------------------------------------------------------------------%ESC%[0m
-echo(%ESC%[37m                  Quick Play for Unreal Tournament (1999).%ESC%[0m
-echo(%ESC%[93m           INSTA-PLAY  ^|^|^|  INSTA-FRAG  ^|^|^|  INSTA-DOPAMINE%ESC%[0m
-echo(%ESC%[91m  ---------------------------------------------------------------------------%ESC%[0m
+echo(%ESC%[93m   _   _ _____  ___  ________ _      _      _____ _   _  _   _ _____ _   ____  ___%ESC%[0m
+echo(%ESC%[93m  ^| ^| ^| ^|_   _^| ^|  \/  ^|_   _^| ^|    ^| ^|    ^|  ___^| \ ^| ^|^| \ ^| ^|_   _^| ^| ^| ^|  \/  ^|%ESC%[0m
+echo(%ESC%[93m  ^| ^| ^| ^| ^| ^|   ^| .  . ^| ^| ^| ^| ^|    ^| ^|    ^| ^|__ ^|  \^| ^|^|  \^| ^| ^| ^| ^| ^| ^| ^| .  . ^|%ESC%[0m
+echo(%ESC%[93m  ^| ^| ^| ^| ^| ^|   ^| ^|\/^| ^| ^| ^| ^| ^|    ^| ^|    ^|  __^|^| . ` ^|^| . ` ^| ^| ^| ^| ^| ^| ^| ^|\/^| ^|%ESC%[0m
+echo(%ESC%[93m  ^| ^|_^| ^| ^| ^|   ^| ^|  ^| ^|_^| ^|_^| ^|____^| ^|____^| ^|___^| ^|\  ^|^| ^|\  ^|_^| ^|_^| ^|_^| ^| ^|  ^| ^|%ESC%[0m
+echo(%ESC%[93m   \___/  \_/   \_^|  ^|_/\___/\_____/\_____/\____/\_^| \_/\_^| \_/\___/ \___/\_^|  ^|_/%ESC%[0m
+echo(%ESC%[91m  ------------------------------------------------------------------------------%ESC%[0m
+echo(%ESC%[37m                     Quick Play for Unreal Tournament (1999).%ESC%[0m
+echo(%ESC%[93m              INSTA-PLAY  ^|^|^|  INSTA-FRAG  ^|^|^|  INSTA-DOPAMINE%ESC%[0m
+echo(%ESC%[91m  ------------------------------------------------------------------------------%ESC%[0m
 echo(
 exit /b 0

@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMGameCTF - Capture the Flag, UT Millenium style: one match, then back to the menu.
+// UTMGameCTF - Capture the Flag, UT Millennium style: one match, then back to the menu.
 //=============================================================================
 class UTMGameCTF extends CTFGame;
 
@@ -61,5 +61,5 @@ function bool ChangeTeam(Pawn Other, int NewTeam)
 
 defaultproperties
 {
-	GameName="UT Millenium Capture the Flag"
+	GameName="UT Millennium Capture the Flag"
 }

@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMRootWindow - hides the classic menu bar and shows the UT Millenium
+// UTMRootWindow - hides the classic menu bar and shows the UT Millennium
 // main menu instead. GUI scale follows the window height so the portrait
 // menu looks the same on 1080p, 1440p and 4K screens.
 //=============================================================================
@@ -27,7 +27,7 @@ function CalculateEffectiveGUIScale()
 	{
 		S = float(int(RealHeight / 640.0 * 4.0)) / 4.0;
 		GUIScale = FClamp(S, 1.0, 3.0);
-		Log("UT Millenium GUI scale:"@GUIScale);
+		Log("UT Millennium GUI scale:"@GUIScale);
 	}
 	else
 		Super.CalculateEffectiveGUIScale();

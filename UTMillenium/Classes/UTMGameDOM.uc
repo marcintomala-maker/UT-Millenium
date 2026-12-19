@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMGameDOM - Domination, UT Millenium style: one match, then back to the menu.
+// UTMGameDOM - Domination, UT Millennium style: one match, then back to the menu.
 //=============================================================================
 class UTMGameDOM extends Domination;
 
@@ -67,5 +67,5 @@ function bool ChangeTeam(Pawn Other, int NewTeam)
 defaultproperties
 {
 	HUDType=Class'UTMillenium.UTMDominationHUD'
-	GameName="UT Millenium Domination"
+	GameName="UT Millennium Domination"
 }

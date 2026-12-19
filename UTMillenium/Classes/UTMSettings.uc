@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMSettings - everything UT Millenium remembers between sessions.
+// UTMSettings - everything UT Millennium remembers between sessions.
 // Stored in System\UTMillenium.ini
 //=============================================================================
 class UTMSettings extends Object
@@ -37,7 +37,7 @@ var config string LastMap;
 // Set by the ADD MAPS button; the launcher picks it up after the game closes
 var config bool   bAddMapsRequest;
 
-// Which version of the UT Millenium default settings (keys, volumes,
+// Which version of the UT Millennium default settings (keys, volumes,
 // brightness) was applied already. Applied once, later changes are the player's.
 var config int    DefaultsVersion;
 

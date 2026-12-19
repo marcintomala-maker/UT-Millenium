@@ -48,5 +48,5 @@ function Timer()
 defaultproperties
 {
 	ShowSeconds=75
-	GameName="UT Millenium Outro"
+	GameName="UT Millennium Outro"
 }

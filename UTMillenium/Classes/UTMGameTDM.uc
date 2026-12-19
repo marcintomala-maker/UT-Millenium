@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMGameTDM - Team Deathmatch, UT Millenium style: one match, then back to the menu.
+// UTMGameTDM - Team Deathmatch, UT Millennium style: one match, then back to the menu.
 //=============================================================================
 class UTMGameTDM extends TeamGamePlus;
 
@@ -68,5 +68,5 @@ function bool ChangeTeam(Pawn Other, int NewTeam)
 defaultproperties
 {
 	HUDType=Class'UTMillenium.UTMTeamHUD'
-	GameName="UT Millenium Team Deathmatch"
+	GameName="UT Millennium Team Deathmatch"
 }

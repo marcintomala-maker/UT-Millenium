@@ -16,5 +16,5 @@ event PostLogin( PlayerPawn NewPlayer )
 
 defaultproperties
 {
-	GameName="UT Millenium Menu"
+	GameName="UT Millennium Menu"
 }

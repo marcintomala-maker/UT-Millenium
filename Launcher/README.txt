@@ -1,4 +1,4 @@
-UT MILLENIUM - Quick Play for Unreal Tournament (1999)
+UT MILLENNIUM - Quick Play for Unreal Tournament (1999)
 ======================================================
 Pick EASY / MEDIUM / HARD and you're in a match. One match, then back to the menu.
 
@@ -6,26 +6,26 @@ WHAT YOU NEED
 - Unreal Tournament GOTY (1999) installed: the Steam or GOG version
   (a CD install works too).
 - Windows 10 or 11.
-- Internet the first time: UT Millenium downloads the free OldUnreal 469e
+- Internet the first time: UT Millennium downloads the free OldUnreal 469e
   update for Unreal Tournament (about 101 MB, from github.com/OldUnreal).
   It's the popular community patch that keeps UT99 running on modern
   Windows, made by the OldUnreal team. If your Unreal Tournament already
   has 469e installed, nothing is downloaded.
   No internet? Download OldUnreal-UTPatch469e-Windows-x86.zip yourself from
   github.com/OldUnreal/UnrealTournamentPatches (release v469e), put it into
-  your Downloads folder and start UT Millenium.
+  your Downloads folder and start UT Millennium.
 
 HOW TO START
 1. Unzip the whole download first (right-click > "Extract All...").
    Starting it from inside the zip doesn't work. No "Unblock" step needed.
-2. Open the "UT Millenium" folder and double-click "UT Millenium".
+2. Open the "UT Millennium" folder and double-click "UT Millennium".
 3. The first time it finds Unreal Tournament (it asks Steam and GOG, then
    checks the usual folders on drives C to H) and asks you to confirm (Y).
    If it can't find it, drag your Unreal Tournament folder into the window.
-   It sets everything up inside the "UT Millenium Data" folder.
+   It sets everything up inside the "UT Millennium Data" folder.
    Your Unreal Tournament installation is only read, never changed.
-4. Play! Next time use the "UT Millenium" shortcut (with the UT icon) it
-   puts on your Desktop. A start screen with the Tournament artwork shows
+4. Play! Next time use the "UT Millennium" shortcut (with the UT icon) it
+   puts on your Desktop. A start screen with the Tutorial map shows
    while the game loads and closes by itself when the menu appears.
 
 IN THE MENU
@@ -51,7 +51,7 @@ IN THE MENU
   QUIT MATCH leaves the match (it doesn't count as a win or a loss).
 - ADD MAPS: put downloaded maps (.unr, .zip or folders) into the
   "Add Maps" folder that opens, then press a key.
-- F9 in the game saves a screenshot into UT Millenium Data\Game\System.
+- F9 in the game saves a screenshot into UT Millennium Data\Game\System.
 - SETTINGS: brightness, field of view, frame rate limit, HUD size, mouse
   sensitivity (default 1.5), volumes, key bindings, HUD and crosshair (the
   original UT page: HUD colors, crosshair style and color), character (drag the 3D preview to rotate it, mouse
@@ -75,17 +75,17 @@ KEYS (change them in Settings > Key Bindings)
 IF SOMETHING GOES WRONG
 - "Windows protected your PC": click "More info", then "Run anyway".
 - Windows Security says "Unauthorized changes blocked": move the
-  "UT Millenium" folder somewhere else, for example C:\Games, and start it
+  "UT Millennium" folder somewhere else, for example C:\Games, and start it
   from there.
-- UT Millenium tells you in plain words. Details are in
-  "UT Millenium Data\launcher.log".
+- UT Millennium tells you in plain words. Details are in
+  "UT Millennium Data\launcher.log".
 - To set everything up again from scratch, delete the "Game" folder in
-  "UT Millenium Data" and start UT Millenium again.
+  "UT Millennium Data" and start UT Millennium again.
 
-ABOUT "UT Millenium"
+ABOUT "UT Millennium"
 It is the free Godot program (godotengine.org), not changed and signed by
 its makers, so Windows lets it run. It shows the start screen and opens
-UT Millenium. Its license is in "UT Millenium Data". "UT Millenium.pck"
+UT Millennium. Its license is in "UT Millennium Data". "UT Millennium.pck"
 next to it is a hidden file with the start screen; it has to stay there.
 
 CREDITS
@@ -94,5 +94,5 @@ OldUnreal 469 update: AnthraX, Higor, Buggie, Dots, Smirftsch and contributors.
 Unreal Tournament (c) 1999-2000 Epic Games, Inc. (with Digital Extremes).
 Mod programming: Claude (Anthropic).
 Start screen: runs on the Godot Engine (godotengine.org), MIT license.
-UT Millenium is a free fan mod, not made or endorsed by Epic Games.
+UT Millennium is a free fan mod, not made or endorsed by Epic Games.
 It contains no Epic Games files; it uses your own copy of the game.

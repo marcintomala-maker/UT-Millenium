@@ -13,5 +13,5 @@ function SendPlayer( PlayerPawn aPlayer, string URL )
 
 defaultproperties
 {
-	GameName="UT Millenium Intro"
+	GameName="UT Millennium Intro"
 }

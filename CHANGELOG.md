@@ -1,6 +1,20 @@
 # Changelog
 
-## 2026-12-19
+## 2026-12-19 (later)
+- **Spelled "UT Millennium" (two n's) everywhere players see it** (Ania): title,
+  menu, start screen, exe, folders, Desktop shortcut, zip, README, launcher
+  banner. The hidden mod file `UTMillenium.u` and its settings keep the old
+  spelling, so stats and settings stay (Ania chose this). The launcher takes
+  over an old "UT Millenium" folder next to the new one (game folder, stats,
+  added maps, patch zip) and replaces the old Desktop shortcut.
+- Start screen redone (Ania: "really ugly"): the Tutorial map's own picture
+  (DM-Tutorial's preview, exported once from the player's files), the title
+  "UT MILLENNIUM" and one short line ("Welcome to the Tournament, Contender."
+  and 7 more). Tested on Linux with the real DM-Tutorial picture (screenshot).
+- Main menu background: UT's own `UTtech1.Base.panelbase2` (dark teal-green
+  brushed metal), tiled and kept dark. Built and screenshot-checked on Linux
+  (469e + UT files copied read-only from Ania's PC).
+- Godot start window merged to main (PR 1, Ania tested it on Windows: works).
 - **Godot start window is the default way to start UT Millenium** (Ania), as
   in Jedi Millennium: players double-click `UT Millenium` (Godot's official
   signed program, renamed only) and no longer need to tick "Unblock" on the

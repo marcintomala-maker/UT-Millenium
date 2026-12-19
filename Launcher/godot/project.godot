@@ -1,12 +1,12 @@
-; UT Millenium start window (see docs/GODOT-LAUNCHER.md).
-; Runs inside Godot's own signed program (renamed "UT Millenium.exe"),
-; which loads "UT Millenium.pck" (this project) from its own folder.
+; UT Millennium start window (see docs/GODOT-LAUNCHER.md).
+; Runs inside Godot's own signed program (renamed "UT Millennium.exe"),
+; which loads "UT Millennium.pck" (this project) from its own folder.
 config_version=5
 
 [application]
-config/name="UT Millenium"
+config/name="UT Millennium"
 config/use_custom_user_dir=true
-config/custom_user_dir_name="UT Millenium"
+config/custom_user_dir_name="UT Millennium"
 run/main_scene="res://main.tscn"
 boot_splash/show_image=false
 boot_splash/bg_color=Color(0, 0, 0, 1)

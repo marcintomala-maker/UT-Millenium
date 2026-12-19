@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMGameDM - Deathmatch, UT Millenium style: one match, then back to the menu.
+// UTMGameDM - Deathmatch, UT Millennium style: one match, then back to the menu.
 //=============================================================================
 class UTMGameDM extends DeathMatchPlus;
 
@@ -46,5 +46,5 @@ function RestartGame()
 
 defaultproperties
 {
-	GameName="UT Millenium Deathmatch"
+	GameName="UT Millennium Deathmatch"
 }

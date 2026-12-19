@@ -1,5 +1,5 @@
 //=============================================================================
-// UTMCore - the brain of a UT Millenium match.
+// UTMCore - the brain of a UT Millennium match.
 // Spawned by every UTMGame* class. Handles:
 //  - bot count (map's recommended or max player count)
 //  - bots with random factions, names, skins and per-bot random difficulty
