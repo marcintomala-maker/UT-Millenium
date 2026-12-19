@@ -2,6 +2,22 @@
 
 Why things are the way they are. Newest first.
 
+- **Start through Godot's signed program** (2026-12-19, Ania: "lets make it
+  our default way of booting up the app"): replaces the 2026-12-09 Unblock
+  steps. Godot's official editor exe is signed, so Smart App Control runs it
+  even from a downloaded zip; it removes the download mark and starts our
+  `.cmd`. Our own files stay scripts and data; this one outside program is
+  shipped unchanged (changing it breaks the signature). Cost: zip ~70 MB.
+  Proven in Jedi Millennium on Ania's PC (2026-12-15); for UT not yet tested
+  on Windows.
+- **Start screen art is read from the player's files**: UT's pictures live in
+  `.utx`/`.u` packages Godot can't read, so the launcher exports the ladder
+  art and logo once with OldUnreal's signed ucc; flavor text comes from UT's
+  own `Botpack.int`. Nothing of Epic's is shipped.
+- **Launcher `.cmd` lives in the Data folder** (as Jedi Millennium): a
+  downloaded `.cmd` that is double-clicked is blocked, so players must only
+  see the exe.
+
 - **Launcher stays; "HOW TO RUN.txt" explains Unblock** (2026-12-09, Ania):
   no script can unblock itself, and signing / Store / data-only routes were
   not wanted now. The file sits at the top of the zip and next to the

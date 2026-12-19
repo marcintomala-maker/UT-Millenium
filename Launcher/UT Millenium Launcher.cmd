@@ -1,6 +1,7 @@
 @echo off
 rem ==========================================================================
-rem  UT Millenium Launcher
+rem  UT Millenium Launcher (lives in "UT Millenium Data"; players start it
+rem  through "UT Millenium", the start window next to the Data folder)
 rem  First run: finds Unreal Tournament, gets the free OldUnreal 469e patch,
 rem  and builds a private game folder inside "UT Millenium Data".
 rem  Your Unreal Tournament installation (Steam, GOG, CD) is only read, never changed.
@@ -10,9 +11,9 @@ rem ==========================================================================
 setlocal EnableExtensions DisableDelayedExpansion
 title UT Millenium
 cd /d "%~dp0"
-set "BASE=%~dp0"
-set "BASE=%BASE:~0,-1%"
-set "DATA=%BASE%\UT Millenium Data"
+set "DATA=%~dp0"
+set "DATA=%DATA:~0,-1%"
+for %%I in ("%DATA%\..") do set "BASE=%%~fI"
 set "MOD=%DATA%\Mod"
 set "GAME=%DATA%\Game"
 set "ADD=%DATA%\Add Maps"
@@ -34,8 +35,26 @@ if /i "%~1"=="/addmaps" goto addmaps
 if /i "%~1"=="/problem" goto problem
 
 rem --------------------------------------------------------------------------
+rem  Started by the start window (no console window): it shows the loading
+rem  screen itself, so just start the game silently.
+if not defined UTM_FROMWINDOW goto doubleclick
+set "UTM_FROMWINDOW="
+call :migrate
+echo [%date% %time%] start from window %*> "%LOG%"
+if not exist "%GAME%\setup.ok" goto windowsetup
+if not exist "%GAME%\System\UnrealTournament.exe" goto windowsetup
+call :starthidden
+exit /b 0
+rem  setup is needed after all: open a normal window for it, let the start window close
+:windowsetup
+start "UT Millenium" "%ComSpec%" /c ""%~f0" /setup"
+> "%DATA%\window.close" echo 1
+exit /b 0
+
+rem --------------------------------------------------------------------------
 rem  Double-click: tidy up older versions, set up if needed, then start
 rem  the game silently and close this window.
+:doubleclick
 mode con: cols=80 lines=26 >nul 2>&1
 call :migrate
 echo [%date% %time%] start %*> "%LOG%"
@@ -167,7 +186,7 @@ call :shortcut
 > "%GAME%\utpath.txt" echo %UT%
 > "%GAME%\setup.ok" echo 1
 if exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Desktop shortcut "UT Millenium" (with the UT icon) created.
-if not exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Windows didn't allow a Desktop shortcut - use "UT Millenium Launcher".
+if not exist "%GAME%\shortcut.done" echo(  %ESC%[93m[4/4]%ESC%[0m Windows didn't allow a Desktop shortcut - start "UT Millenium" in this folder.
 echo.
 echo(  %ESC%[92mAll done!%ESC%[0m
 echo.
@@ -196,6 +215,7 @@ call :fail "UT Millenium couldn't get its settings ready." "Please start it agai
 call :showproblem
 exit /b 1
 :launch
+if not exist "%GAME%\Splash\done.txt" call :splash
 echo launching>> "%LOG%"
 start "" /wait /d "%GAME%\System" "%GAME%\System\UnrealTournament.exe" %MENU% -forcelogflush
 echo game closed>> "%LOG%"
@@ -214,6 +234,25 @@ set "UTM_UT=%UT%"
 set "UTM_GAME=%GAME%"
 %PS% "iex (Get-Content -Raw -LiteralPath '%MOD%\update.txt')" >> "%LOG%" 2>&1
 if errorlevel 1 exit /b 1
+exit /b 0
+
+rem --------------------------------------------------------------------------
+rem  Once: the start window's pictures (the Tournament ladder artwork and the
+rem  UT logo), exported from the player's own game files with the OldUnreal
+rem  ucc tool. They stay on this PC and are never shipped.
+:splash
+set "SPL=%GAME%\Splash"
+if exist "%SPL%" rmdir /s /q "%SPL%"
+mkdir "%SPL%\_all" 2>nul
+pushd "%GAME%\System"
+ucc.exe batchexport "%GAME%\System\UTMenu.u" texture png "%SPL%\_all" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
+if exist "%UT%\Textures\Logo.utx" ucc.exe batchexport "%UT%\Textures\Logo.utx" texture png "%SPL%\_all" INI=UnrealTournament.ini USERINI=User.ini >> "%LOG%" 2>&1
+popd
+rem  keep only the pictures the start window uses
+copy /y "%SPL%\_all\*Ladr??.png" "%SPL%\" >nul 2>&1
+copy /y "%SPL%\_all\*UTLogo?.png" "%SPL%\" >nul 2>&1
+rmdir /s /q "%SPL%\_all"
+> "%GAME%\Splash\done.txt" echo 1
 exit /b 0
 
 rem --------------------------------------------------------------------------
@@ -267,6 +306,7 @@ rem  Start the silent part without any window.
 del /q "%GAME%\System\UnrealTournament.log" >nul 2>&1
 del /q "%ERRFILE%" >nul 2>&1
 if not exist "%GAME%\shortcut.ok" call :shortcut
+if defined UTM_ENTRY if not exist "%GAME%\shortcut-window.ok" call :shortcut
 %PS% "Start-Process -FilePath $env:ComSpec -ArgumentList ('/c ' + [char]34 + [char]34 + $env:UTM_SELF + [char]34 + ' /hidden' + [char]34) -WindowStyle Hidden" >> "%LOG%" 2>&1
 exit /b 0
 
@@ -325,6 +365,7 @@ rem  One time: Desktop shortcut with the Unreal Tournament icon.
 set "UTM_GAME=%GAME%"
 %PS% "iex (Get-Content -Raw -LiteralPath '%MOD%\shortcut.txt')" >> "%LOG%" 2>&1
 > "%GAME%\shortcut.ok" echo 1
+if defined UTM_ENTRY > "%GAME%\shortcut-window.ok" echo 1
 exit /b 0
 
 rem  Remember a problem in plain words (shown by :problem).
@@ -360,7 +401,11 @@ rem  Tidy up files from older UT Millenium versions.
 if exist "%BASE%\Game\setup.ok" if not exist "%GAME%" move "%BASE%\Game" "%GAME%" >nul 2>&1
 if exist "%BASE%\Data\%PATCH%" if not exist "%DATA%\%PATCH%" move "%BASE%\Data\%PATCH%" "%DATA%\" >nul 2>&1
 if exist "%BASE%\Add Maps" if not exist "%ADD%" move "%BASE%\Add Maps" "%ADD%" >nul 2>&1
-for %%F in ("UT Millenium.cmd" "UT Millenium.exe" "README.txt" "launcher.log") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+for %%F in ("UT Millenium.cmd" "launcher.log") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+rem  the launcher moved into the Data folder (start window build): remove the old one next to it
+if /i not "%UTM_SELF%"=="%BASE%\UT Millenium Launcher.cmd" for %%F in ("UT Millenium Launcher.cmd" "HOW TO RUN.txt") do if exist "%BASE%\%%~F" del /q "%BASE%\%%~F" >nul 2>&1
+if exist "%BASE%\UT Millenium.exe" if not exist "%BASE%\UT Millenium.pck" del /q "%BASE%\UT Millenium.exe" >nul 2>&1
+if exist "%DATA%\README.txt" if exist "%BASE%\README.txt" del /q "%DATA%\README.txt" >nul 2>&1
 if exist "%BASE%\Data" rmdir /s /q "%BASE%\Data" >nul 2>&1
 if exist "%BASE%\Game" if exist "%GAME%\setup.ok" rmdir /s /q "%BASE%\Game" >nul 2>&1
 exit /b 0

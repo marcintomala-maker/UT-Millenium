@@ -15,6 +15,10 @@ starting any feature in either project.
   Fix: `Get-ChildItem "<folder>" -Recurse | Unblock-File` in PowerShell, or
   Properties > Unblock on the zip before unzipping. Files written to the PC
   through the bridge (device_commit_files) don't get the mark.
+- Since 2026-12-19 the release starts through Godot's official signed
+  editor exe (renamed) + our `.pck`, which runs `Unblock-File` itself, so
+  players skip the Unblock step (docs/GODOT-LAUNCHER.md). Godot's export
+  templates are NOT signed: only the editor exe works for this.
 - PowerShell may run in **Constrained Language Mode**: no `Add-Type`, no
   `ArrayList`, no arbitrary .NET. Use cmdlets, `curl.exe`, `tar.exe`,
   `robocopy`, `certutil -hashfile ... SHA256`.

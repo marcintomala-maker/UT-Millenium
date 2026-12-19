@@ -17,6 +17,8 @@ Marcin Tomala, running on the OldUnreal 469e community patch. Free to share.
 - Only UT's own art and sounds. Never AI-generated images or sounds.
 - Windows 11 with Smart App Control ON: no unsigned .exe; the launcher is a
   `.cmd` + PowerShell scripts that work in Constrained Language Mode.
+  The only exe shipped is Godot's official signed editor, unchanged and
+  renamed `UT Millenium.exe` (start window, see `docs/GODOT-LAUNCHER.md`).
 - Player-facing text: plain, casual-player language.
 
 ## Building and testing (cloud session)

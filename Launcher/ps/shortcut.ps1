@@ -5,8 +5,11 @@ try {
     $lnk = Join-Path $desk 'UT Millenium.lnk'
     $sh = New-Object -ComObject WScript.Shell
     $s = $sh.CreateShortcut($lnk)
-    $s.TargetPath = $env:UTM_SELF
-    $s.WorkingDirectory = Split-Path -Parent $env:UTM_SELF
+    # UTM_ENTRY: set by the start window ("UT Millenium"), so the shortcut opens that window
+    $target = $env:UTM_SELF
+    if ($env:UTM_ENTRY -and (Test-Path -LiteralPath $env:UTM_ENTRY)) { $target = $env:UTM_ENTRY }
+    $s.TargetPath = $target
+    $s.WorkingDirectory = Split-Path -Parent $target
     $s.IconLocation = (Join-Path $env:UTM_GAME 'System\UnrealTournament.exe') + ',0'
     $s.Description = 'UT Millenium - Quick Play for Unreal Tournament'
     $s.Save()

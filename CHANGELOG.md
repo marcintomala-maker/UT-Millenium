@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-19
+- **Godot start window is the default way to start UT Millenium** (Ania), as
+  in Jedi Millennium: players double-click `UT Millenium` (Godot's official
+  signed program, renamed only) and no longer need to tick "Unblock" on the
+  zip. The window removes Windows' download mark on first start, then starts
+  the launcher. The launcher moved into `UT Millenium Data`; players see
+  only `UT Millenium` and `README.txt`.
+- Start screen: Unreal Tournament's ladder artwork and logo (exported once
+  from the player's own files with OldUnreal's ucc) and a random map
+  description or team bio from UT's own `Botpack.int`. It stays up as the
+  loading screen until the menu appears (replaces the LOADING console).
+- Desktop shortcut opens the start window (redone once for older installs).
+- `make_dist.sh`: Godot build by default (zip ~70 MB instead of ~94 KB);
+  `--no-godot` for the old zip. README rewritten for the new start.
+- Tested on Linux only (window, pictures with stand-in tiles, flavor text,
+  loading-screen close, build and zip). Windows untested: see
+  `docs/GODOT-LAUNCHER.md`.
+
 ## 2026-12-09
 - Assault: in the second half the player stays on the same team color and
   the teams just swap attack/defense. Before, the second half re-picked the
